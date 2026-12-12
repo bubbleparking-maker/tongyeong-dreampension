@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진·AI 크롤러 허용
+Sitemap: https://bubbleparking-maker.github.io/tongyeong-dreampension/sitemap.xml
