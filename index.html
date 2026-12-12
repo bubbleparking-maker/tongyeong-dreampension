@@ -450,11 +450,13 @@ section[id]{scroll-margin-top:80px}
 .booking .eyebrow{color:var(--gold-soft)}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(28px,5vw,40px);max-width:640px}
 .book-btn{
-  display:flex;flex-direction:column;gap:3px;
-  border:1px solid rgba(246,241,232,.26);padding:16px 17px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:68px;
+  border:1px solid rgba(246,241,232,.26);padding:14px 16px;
   transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
-.book-btn b{font-size:14px;font-weight:500;letter-spacing:.01em}
+.book-btn .ch-row{display:flex;align-items:center;gap:10px}
+.book-btn .ch-ico{width:24px;height:24px;flex:none;display:block;border-radius:6px}
+.book-btn b{font-size:15px;font-weight:600;letter-spacing:.01em}
 .book-btn span{font-size:10.5px;letter-spacing:.16em;color:rgba(246,241,232,.56);font-family:"Bodoni Moda",serif}
 .book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.5)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
@@ -821,13 +823,22 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
 
       <div class="book-grid reveal d1">
         <a class="book-btn primary" href="https://m.place.naver.com/accommodation/32618559/home" target="_blank" rel="noopener">
-          <b>네이버 예약</b><span>NAVER</span>
+          <div class="ch-row">
+            <svg class="ch-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.6 12.3L10.2 7H7v10h3.4v-5.3L13.8 17H17V7h-3.4z" fill="#fff"/></svg>
+            <b>네이버 예약</b>
+          </div>
         </a>
         <a class="book-btn" href="https://nol.yanolja.com/reviews/domestic/3002791" target="_blank" rel="noopener">
-          <b>야놀자</b><span>YANOLJA</span>
+          <div class="ch-row">
+            <svg class="ch-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#FF3478"/><path d="M6.8 6.8h3l2.2 4.3 2.2-4.3h3l-3.7 6.8V17h-3v-3.4z" fill="#fff"/></svg>
+            <b>야놀자</b>
+          </div>
         </a>
         <a class="book-btn" href="https://www.yeogi.com/domestic-accommodations/85201" target="_blank" rel="noopener">
-          <b>여기어때</b><span>YEOGI</span>
+          <div class="ch-row">
+            <svg class="ch-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#F2264D"/><path d="M12 5.4c-2.9 0-5.2 2.2-5.2 5 0 3.6 5.2 8.4 5.2 8.4s5.2-4.8 5.2-8.4c0-2.8-2.3-5-5.2-5zm0 6.8a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8z" fill="#fff"/></svg>
+            <b>여기어때</b>
+          </div>
         </a>
         <a class="book-btn" href="tel:010-7299-1478">
           <b>☎️ 전화 예약</b><span>010-7299-1478</span>
