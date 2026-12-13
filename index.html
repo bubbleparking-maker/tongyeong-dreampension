@@ -549,6 +549,45 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
 .bookbar svg{width:15px;height:15px;flex:none}
 .bookbar .b svg{stroke:#14100A}
 
+/* ---------- lightbox ---------- */
+main img:not(.no-zoom){cursor:zoom-in}
+.hero-media img{cursor:default}
+.lb{
+  position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
+  background:rgba(8,12,20,.94);color:#F6F1E8;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.lb.open{display:flex}
+.lb-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.lb-cap{font-size:13px;color:rgba(246,241,232,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lb-tools button{
+  appearance:none;background:rgba(255,255,255,.12);color:#fff;
+  border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  min-width:34px;height:34px;padding:0 11px;font-family:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.lb-tools button:hover{background:rgba(230,199,146,.28);border-color:#E6C792}
+.lb-stage{
+  flex:1;min-height:0;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.lb-stage img{
+  max-width:94vw;max-height:82vh;object-fit:contain;border-radius:4px;
+  transform-origin:center center;transition:transform .16s ease-out;
+  will-change:transform;
+}
+.lb-stage.dragging img{transition:none}
+.lb-hint{
+  text-align:center;font-size:11.5px;color:rgba(246,241,232,.55);
+  padding:8px 16px calc(12px + env(safe-area-inset-bottom));
+}
+
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -934,6 +973,21 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
   <a class="b" href="#book">실시간 예약</a>
 </nav>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-bar">
+    <span class="lb-cap" id="lb-cap"></span>
+    <div class="lb-tools">
+      <button type="button" id="lb-out" aria-label="축소">−</button>
+      <button type="button" id="lb-in" aria-label="확대">+</button>
+      <button type="button" id="lb-close" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <p class="lb-hint">두 손가락으로 확대하거나 + / − 버튼, 사진 두 번 누르기로 크게 볼 수 있습니다</p>
+</div>
+
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -1062,6 +1116,113 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
         setBgmUI(false);
       }
     });
+  }
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbStage = document.getElementById('lb-stage');
+  var lbIn = document.getElementById('lb-in');
+  var lbOut = document.getElementById('lb-out');
+  var lbClose = document.getElementById('lb-close');
+  if (lb && lbImg && lbStage) {
+    var scale = 1, tx = 0, ty = 0;
+    var applyTx = function(){
+      lbImg.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+    };
+    var resetZoom = function(){ scale = 1; tx = 0; ty = 0; applyTx(); };
+    var setScale = function(ns){
+      scale = Math.max(1, Math.min(4, ns));
+      if (scale === 1) { tx = 0; ty = 0; }
+      applyTx();
+    };
+    var openLb = function(img){
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lbCap.textContent = img.alt || '';
+      resetZoom();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    var closeLb = function(){
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+    document.querySelectorAll('main img').forEach(function(img){
+      if (img.closest('.hero-media')) return;
+      img.addEventListener('click', function(){ openLb(img); });
+    });
+    lbIn.addEventListener('click', function(){ setScale(scale + 0.7); });
+    lbOut.addEventListener('click', function(){ setScale(scale - 0.7); });
+    lbClose.addEventListener('click', closeLb);
+    lbStage.addEventListener('click', function(e){
+      if (e.target === lbStage && scale === 1) closeLb();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+
+    var lastTap = 0, dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, pinchStartDist = 0, pinchStartScale = 1;
+    lbStage.addEventListener('wheel', function(e){
+      if (!lb.classList.contains('open')) return;
+      e.preventDefault();
+      setScale(scale + (e.deltaY < 0 ? 0.35 : -0.35));
+    }, {passive:false});
+    lbStage.addEventListener('touchstart', function(e){
+      if (e.touches.length === 2) {
+        dragging = false;
+        lbStage.classList.add('dragging');
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.hypot(dx, dy);
+        pinchStartScale = scale;
+      } else if (e.touches.length === 1) {
+        var now = Date.now();
+        if (now - lastTap < 280) {
+          setScale(scale > 1.2 ? 1 : 2.2);
+          lastTap = 0;
+          return;
+        }
+        lastTap = now;
+        if (scale > 1) {
+          dragging = true;
+          lbStage.classList.add('dragging');
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          stx = tx; sty = ty;
+        }
+      }
+    }, {passive:true});
+    lbStage.addEventListener('touchmove', function(e){
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        setScale(pinchStartScale * (Math.hypot(dx, dy) / pinchStartDist));
+      } else if (e.touches.length === 1 && dragging && scale > 1) {
+        e.preventDefault();
+        tx = stx + (e.touches[0].clientX - sx);
+        ty = sty + (e.touches[0].clientY - sy);
+        applyTx();
+      }
+    }, {passive:false});
+    lbStage.addEventListener('touchend', function(){
+      dragging = false; pinchStartDist = 0;
+      lbStage.classList.remove('dragging');
+    });
+    lbStage.addEventListener('mousedown', function(e){
+      if (scale <= 1) return;
+      dragging = true; lbStage.classList.add('dragging');
+      sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    });
+    window.addEventListener('mousemove', function(e){
+      if (!dragging) return;
+      tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy);
+      applyTx();
+    });
+    window.addEventListener('mouseup', function(){
+      dragging = false; lbStage.classList.remove('dragging');
+    });
+    lbImg.addEventListener('dblclick', function(){ setScale(scale > 1.2 ? 1 : 2.2); });
   }
 })();
 </script>
