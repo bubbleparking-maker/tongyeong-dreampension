@@ -1497,6 +1497,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     var fSvg = document.querySelector('svg.flight-overlay');
     if (!fSvg) return;
     var red = fSvg.querySelector('.flight-red');
+    var redTrail = fSvg.querySelector('.flight-red-contrail');
     var blue = fSvg.querySelector('.flight-blue');
     var busLine = fSvg.querySelector('.flight-bus-line');
     var plane = fSvg.querySelector('.flight-plane');
@@ -1508,6 +1509,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     var bLen = blue.getTotalLength();
     var busLen = busLine ? busLine.getTotalLength() : 0;
     red.style.strokeDasharray = rLen; red.style.strokeDashoffset = rLen;
+    if (redTrail) { redTrail.style.strokeDasharray = rLen; redTrail.style.strokeDashoffset = rLen; }
     blue.style.strokeDasharray = bLen; blue.style.strokeDashoffset = bLen;
     if (busLine) { busLine.style.strokeDasharray = busLen; busLine.style.strokeDashoffset = busLen; }
     var CYCLE = 6600;
@@ -1527,18 +1529,21 @@ main img:not(.no-zoom){cursor:zoom-in}
       fSvg.style.opacity = el > 5900 ? Math.max(0, 1 - (el - 5900)/700) : 1;
       if (el < 2600) {
         var t = ease(el / 2600);
+        var altScale = (0.85 + 0.35 * Math.sin(Math.PI * t)).toFixed(2);
         red.style.strokeDashoffset = rLen * (1 - t);
+        if (redTrail) redTrail.style.strokeDashoffset = rLen * (1 - t);
         blue.style.strokeDashoffset = bLen;
         if (busLine) busLine.style.strokeDashoffset = busLen * (1 - t * 0.58);
         plane.setAttribute('opacity', '1');
         if (car) car.setAttribute('opacity', '0');
         if (bus && busLine) { bus.setAttribute('opacity', '1'); moveAlong(bus, busLine, busLen, t * 0.58, 1.25); }
-        moveAlong(plane, red, rLen, t, 1);
+        moveAlong(plane, red, rLen, t, altScale);
         if (ring) ring.setAttribute('opacity', '0');
       } else if (el < 4400) {
         var t2 = ease((el - 2600) / 1800);
         var tb = 0.58 + t2 * 0.42;
         red.style.strokeDashoffset = 0;
+        if (redTrail) redTrail.style.strokeDashoffset = 0;
         blue.style.strokeDashoffset = bLen * (1 - t2);
         if (busLine) busLine.style.strokeDashoffset = busLen * (1 - tb);
         plane.setAttribute('opacity', '0');
