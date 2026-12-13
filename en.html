@@ -1064,44 +1064,65 @@ main img:not(.no-zoom){cursor:zoom-in}
   var bgmAudio = document.getElementById('site-bgm');
   var bgmBtn = document.getElementById('bgm-toggle');
   if (bgmAudio && bgmBtn) {
+    bgmAudio.preload = 'auto';
     bgmAudio.src = isYearEnd ? 'audio/carol-noel-vocal.mp3' : 'audio/andante-choir.mp3';
     bgmAudio.volume = 0.85;
     var userPaused = false;
+    var gestureEvents = ['pointerdown','touchstart','touchend','click','keydown','scroll','wheel'];
     var setBgmUI = function(on){
       bgmBtn.classList.toggle('playing', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     };
     setBgmUI(false);
+    var removeUnlock = function(){
+      gestureEvents.forEach(function(t){
+        document.removeEventListener(t, unlockOnGesture, true);
+        window.removeEventListener(t, unlockOnGesture, true);
+      });
+    };
     var tryAutoPlay = function(){
-      if (userPaused || !bgmAudio.paused) return;
+      if (userPaused) return;
+      if (!bgmAudio.paused && !bgmAudio.muted) {
+        setBgmUI(true);
+        removeUnlock();
+        return;
+      }
+      bgmAudio.muted = false;
       var p = bgmAudio.play();
       if (p && typeof p.then === 'function') {
-        p.then(function(){ setBgmUI(true); }).catch(function(){ setBgmUI(false); });
+        p.then(function(){
+          setBgmUI(true);
+          removeUnlock();
+        }).catch(function(){
+          setBgmUI(false);
+        });
       } else {
         setBgmUI(true);
+        removeUnlock();
       }
     };
-    tryAutoPlay();
     var unlockOnGesture = function(ev){
-      if (bgmBtn.contains(ev.target)) return;
+      if (ev && ev.target && bgmBtn.contains(ev.target)) return;
       tryAutoPlay();
-      if (!bgmAudio.paused) {
-        ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(t){
-          document.removeEventListener(t, unlockOnGesture, true);
-        });
-      }
     };
-    ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(t){
+    gestureEvents.forEach(function(t){
       document.addEventListener(t, unlockOnGesture, {passive:true, capture:true});
+      window.addEventListener(t, unlockOnGesture, {passive:true, capture:true});
     });
+    bgmAudio.addEventListener('canplaythrough', tryAutoPlay, {once:true});
+    window.addEventListener('load', tryAutoPlay, {once:true});
+    window.addEventListener('pageshow', tryAutoPlay);
+    tryAutoPlay();
     bgmBtn.addEventListener('click', function(){
       if (bgmAudio.paused) {
         userPaused = false;
+        bgmAudio.muted = false;
         var p = bgmAudio.play();
         if (p && typeof p.then === 'function') {
-          p.then(function(){ setBgmUI(true); }).catch(function(){ setBgmUI(false); });
+          p.then(function(){ setBgmUI(true); removeUnlock(); }).catch(function(){ setBgmUI(false); });
         } else {
           setBgmUI(true);
+          removeUnlock();
         }
       } else {
         userPaused = true;
