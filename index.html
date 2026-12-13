@@ -1023,8 +1023,9 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     var setBgmUI = function(on){
       bgmBtn.classList.toggle('playing', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      bgmLabel.textContent = on ? '♫ 연주 중' : '♪ 음악';
+      bgmLabel.textContent = on ? (isYearEnd ? '♫ 캐롤 중' : '♫ 연주 중') : (isYearEnd ? '♪ 캐롤' : '♪ 음악');
     };
+    setBgmUI(false);
     var tryAutoPlay = function(){
       if (userPaused || !bgmAudio.paused) return;
       var p = bgmAudio.play();
