@@ -507,21 +507,21 @@ section[id]{scroll-margin-top:80px}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(28px,5vw,40px);max-width:640px}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,18px);margin-top:clamp(28px,5vw,40px);max-width:560px}
 .book-btn{
-  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;min-height:74px;
-  border:1px solid rgba(246,241,232,.26);padding:14px 12px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;
+  aspect-ratio:1/1;width:100%;border-radius:50%;
+  border:1px solid rgba(246,241,232,.28);padding:8px 4px;
   transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
-.book-btn .ch-row{display:flex;align-items:center;justify-content:center;gap:10px}
-.book-btn .ch-ico{width:30px;height:30px;flex:none;display:block;border-radius:7px}
-.book-btn b{font-size:18px;font-weight:700;letter-spacing:.01em}
-.book-btn span{font-size:13.5px;font-weight:600;letter-spacing:.08em;color:#FFFFFF}
-.book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.5)}
+.book-btn .ch-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.book-btn .ch-ico{width:clamp(24px,6.5vw,32px);height:clamp(24px,6.5vw,32px);flex:none;display:block;border-radius:8px}
+.book-btn b{font-size:clamp(12px,3.2vw,16px);font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.book-btn span{font-size:clamp(9px,2.2vw,11px);font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.88);white-space:nowrap}
+.book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.55);transform:translateY(-2px)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
-.book-btn.primary span{color:rgba(20,16,10,.62)}
+.book-btn.primary span{color:rgba(20,16,10,.7)}
 .book-btn.primary:hover{background:#c7a06a;border-color:#c7a06a}
-@media (min-width:620px){.book-grid{grid-template-columns:repeat(4,1fr)}}
 .tel-line{
   margin-top:clamp(28px,5vw,38px);padding-top:24px;border-top:1px solid rgba(246,241,232,.18);
   display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;
