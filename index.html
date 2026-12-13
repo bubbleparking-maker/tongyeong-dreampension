@@ -525,18 +525,19 @@ section[id]{scroll-margin-top:80px}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,16px);margin-top:clamp(28px,5vw,40px);max-width:680px}
-@media(min-width:640px){.book-grid{grid-template-columns:repeat(6,1fr)}}
+.book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.5vw,14px);margin-top:clamp(24px,4.5vw,36px);max-width:560px}
+html[lang="en"] .book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.2vw,16px);max-width:360px}
 .book-btn{
   position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   aspect-ratio:1/1;width:100%;border-radius:50%;
-  border:1px solid rgba(246,241,232,.34);padding:0;overflow:hidden;
+  border:1.5px solid rgba(246,241,232,.45);background:rgba(255,255,255,.04);padding:0;overflow:hidden;
   transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
 .book-btn .ring-svg{width:100%;height:100%;display:block}
 .book-btn .ring-txt{
-  font-family:Pretendard,sans-serif;font-size:16.5px;font-weight:800;
-  fill:#FFFFFF;letter-spacing:.16em;
+  font-family:Pretendard,sans-serif;font-size:19.5px;font-weight:900;
+  fill:#FFFFFF;letter-spacing:.06em;
+  paint-order:stroke;stroke:rgba(11,17,30,.75);stroke-width:2px;
 }
 .book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.6);transform:translateY(-2px)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
@@ -969,59 +970,63 @@ main img:not(.no-zoom){cursor:zoom-in}
       <div class="book-grid reveal d1">
         <a class="book-btn" href="https://m.place.naver.com/accommodation/32618559/home" target="_blank" rel="noopener" aria-label="네이버 예약">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-ko-1" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
+            <defs><path id="arc-ko-1" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-ko-1" startOffset="50%" text-anchor="middle">네이버</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
               <rect width="48" height="48" rx="11" fill="#03C75A"/>
               <path d="M27.2 24.6L20.4 14H14v20h6.8V23.4L27.6 34H34V14h-6.8z" fill="#fff"/>
             </g>
-            <text class="ring-txt"><textPath href="#arc-ko-1" startOffset="50%" text-anchor="middle">네이버</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="https://nol.yanolja.com/reviews/domestic/3002791" target="_blank" rel="noopener" aria-label="야놀자 예약">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-ko-2" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
+            <defs><path id="arc-ko-2" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-ko-2" startOffset="50%" text-anchor="middle">야놀자</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
               <rect width="48" height="48" rx="11" fill="#FF3478"/>
               <path d="M13.6 13.6h6L24 22.2l4.4-8.6h6L27 27.2V34h-6v-6.8z" fill="#fff"/>
             </g>
-            <text class="ring-txt"><textPath href="#arc-ko-2" startOffset="50%" text-anchor="middle">야놀자</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="https://www.yeogi.com/domestic-accommodations/85201" target="_blank" rel="noopener" aria-label="여기어때 예약">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-ko-3" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
+            <defs><path id="arc-ko-3" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt" style="font-size:18px;letter-spacing:.04em"><textPath href="#arc-ko-3" startOffset="50%" text-anchor="middle">여기어때</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
               <rect width="48" height="48" rx="11" fill="#F2264D"/>
               <path d="M24 10.8c-5.8 0-10.4 4.4-10.4 10 0 7.2 10.4 16.8 10.4 16.8s10.4-9.6 10.4-16.8c0-5.6-4.6-10-10.4-10zm0 13.6a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z" fill="#fff"/>
             </g>
-            <text class="ring-txt" style="font-size:15.5px;letter-spacing:.12em"><textPath href="#arc-ko-3" startOffset="50%" text-anchor="middle">여기어때</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="https://www.agoda.com/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener" aria-label="아고다 예약">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-ko-4" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
-              <rect width="48" height="48" rx="11" fill="#5392F9"/>
+            <defs><path id="arc-ko-4" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-ko-4" startOffset="50%" text-anchor="middle">아고다</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
+              <rect width="48" height="48" rx="11" fill="#2A7DE1"/>
               <circle cx="14" cy="31" r="4.2" fill="#FF5A5F"/>
               <circle cx="24" cy="31" r="4.2" fill="#FFB400"/>
               <circle cx="34" cy="31" r="4.2" fill="#00A699"/>
               <path d="M24 12.4l8.4 12H15.6z" fill="#fff"/>
             </g>
-            <text class="ring-txt"><textPath href="#arc-ko-4" startOffset="50%" text-anchor="middle">아고다</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="https://www.hotelscombined.co.kr/Hotel/Dream_Pension.htm" target="_blank" rel="noopener" aria-label="호텔스컴바인 예약">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-ko-5" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
+            <defs><path id="arc-ko-5" d="M 11,68 A 49,49 0 0,1 109,68"/></defs>
+            <text class="ring-txt" style="font-size:15.5px;letter-spacing:0"><textPath href="#arc-ko-5" startOffset="50%" text-anchor="middle">호텔스컴바인</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
               <rect width="48" height="48" rx="11" fill="#0077C8"/>
               <path d="M14 13h5.4v8.6h9.2V13H34v22h-5.4v-8.8h-9.2V35H14z" fill="#fff"/>
             </g>
-            <text class="ring-txt" style="font-size:13.5px;letter-spacing:.08em"><textPath href="#arc-ko-5" startOffset="50%" text-anchor="middle">호텔스컴바인</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="tel:010-7299-1478" aria-label="전화 예약 010-7299-1478">
-          <span style="font-size:clamp(30px,8vw,40px);line-height:1" aria-hidden="true">☎️</span>
+          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="arc-ko-6" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-ko-6" startOffset="50%" text-anchor="middle">전화</textPath></text>
+            <text x="60" y="90" text-anchor="middle" font-size="38">☎️</text>
+          </svg>
         </a>
       </div>
 

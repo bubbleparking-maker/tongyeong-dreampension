@@ -457,18 +457,18 @@ section[id]{scroll-margin-top:80px}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.6vw,22px);margin-top:clamp(28px,5vw,40px);max-width:340px}
-@media(min-width:640px){.book-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:580px}}
+.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.2vw,16px);margin-top:clamp(24px,4.5vw,36px);max-width:360px}
 .book-btn{
   position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   aspect-ratio:1/1;width:100%;border-radius:50%;
-  border:1px solid rgba(246,241,232,.34);padding:0;overflow:hidden;
+  border:1.5px solid rgba(246,241,232,.45);background:rgba(255,255,255,.04);padding:0;overflow:hidden;
   transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
 .book-btn .ring-svg{width:100%;height:100%;display:block}
 .book-btn .ring-txt{
-  font-family:Pretendard,sans-serif;font-size:16px;font-weight:800;
-  fill:#FFFFFF;letter-spacing:.06em;
+  font-family:Pretendard,sans-serif;font-size:19px;font-weight:900;
+  fill:#FFFFFF;letter-spacing:.04em;
+  paint-order:stroke;stroke:rgba(11,17,30,.75);stroke-width:2px;
 }
 .book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.6);transform:translateY(-2px)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
@@ -923,36 +923,40 @@ main img:not(.no-zoom){cursor:zoom-in}
       <div class="book-grid reveal d1">
         <a class="book-btn" href="https://www.agoda.com/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener" aria-label="Book on Agoda">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-1" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
-              <rect width="48" height="48" rx="11" fill="#5392F9"/>
+            <defs><path id="arc-en-1" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-en-1" startOffset="50%" text-anchor="middle">Agoda</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
+              <rect width="48" height="48" rx="11" fill="#2A7DE1"/>
               <circle cx="14" cy="31" r="4.2" fill="#FF5A5F"/>
               <circle cx="24" cy="31" r="4.2" fill="#FFB400"/>
               <circle cx="34" cy="31" r="4.2" fill="#00A699"/>
               <path d="M24 12.4l8.4 12H15.6z" fill="#fff"/>
             </g>
-            <text class="ring-txt"><textPath href="#arc-en-1" startOffset="50%" text-anchor="middle">Agoda</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="https://www.hotelscombined.co.kr/Hotel/Dream_Pension.htm" target="_blank" rel="noopener" aria-label="Book on HotelsCombined">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-2" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <g transform="translate(40,18) scale(0.84)">
+            <defs><path id="arc-en-2" d="M 10,68 A 50,50 0 0,1 110,68"/></defs>
+            <text class="ring-txt" style="font-size:14px;letter-spacing:0"><textPath href="#arc-en-2" startOffset="50%" text-anchor="middle">HotelsCombined</textPath></text>
+            <g transform="translate(38,52) scale(0.92)">
               <rect width="48" height="48" rx="11" fill="#0077C8"/>
               <path d="M14 13h5.4v8.6h9.2V13H34v22h-5.4v-8.8h-9.2V35H14z" fill="#fff"/>
             </g>
-            <text class="ring-txt" style="font-size:12.5px;letter-spacing:.03em"><textPath href="#arc-en-2" startOffset="50%" text-anchor="middle">HotelsCombined</textPath></text>
           </svg>
         </a>
         <a class="book-btn" href="mailto:bubbleparking@gmail.com" aria-label="Email bubbleparking@gmail.com">
           <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-3" d="M 11,58 A 49,49 0 0,0 109,58"/></defs>
-            <text x="60" y="54" text-anchor="middle" font-size="36">✉️</text>
+            <defs><path id="arc-en-3" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
             <text class="ring-txt"><textPath href="#arc-en-3" startOffset="50%" text-anchor="middle">Email</textPath></text>
+            <text x="60" y="90" text-anchor="middle" font-size="38">✉️</text>
           </svg>
         </a>
         <a class="book-btn" href="tel:+82-10-7299-1478" aria-label="Call +82-10-7299-1478">
-          <span style="font-size:clamp(34px,9vw,44px);line-height:1" aria-hidden="true">☎️</span>
+          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="arc-en-4" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
+            <text class="ring-txt"><textPath href="#arc-en-4" startOffset="50%" text-anchor="middle">Call</textPath></text>
+            <text x="60" y="90" text-anchor="middle" font-size="38">☎️</text>
+          </svg>
         </a>
       </div>
 
