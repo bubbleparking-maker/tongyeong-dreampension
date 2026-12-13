@@ -202,28 +202,29 @@ ul{padding:0;list-style:none}
 /* ---------- top bar ---------- */
 .topbar{
   position:fixed;inset:0 0 auto 0;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
   padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;
   color:#F6F1E8;
   transition:background .45s ease,color .45s ease,box-shadow .45s ease,padding .45s ease;
 }
-.topbar .brand{font-family:Hahmlet,serif;font-size:17px;letter-spacing:.06em}
+.topbar .brand{font-family:Hahmlet,serif;font-size:17px;letter-spacing:.06em;justify-self:start;white-space:nowrap}
 .topbar .brand small{
   display:block;font-family:"Bodoni Moda",serif;font-size:9px;letter-spacing:.3em;
   opacity:.72;margin-top:2px;
 }
-.topbar .nav{display:flex;align-items:center;gap:22px;font-size:12.5px;letter-spacing:.02em}
+.topbar .nav{display:flex;align-items:center;gap:22px;font-size:12.5px;letter-spacing:.02em;justify-self:end}
 .topbar .nav a{opacity:.86}
 .topbar .nav a:hover{opacity:1}
 .topbar .nav .nav-book{
   border:1.5px solid rgba(246,241,232,.85);padding:8px 18px;border-radius:2px;
-  font-size:15px;font-weight:700;letter-spacing:.12em;opacity:1;color:#FFFFFF;
+  font-size:15px;font-weight:700;letter-spacing:.12em;opacity:1;color:#FFFFFF;white-space:nowrap;
 }
 .bgm-btn{
-  appearance:none;background:rgba(15,23,42,.38);color:#F6F1E8;
-  border:1px solid rgba(246,241,232,.48);border-radius:999px;
-  padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:500;
-  letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  appearance:none;background:rgba(15,23,42,.52);color:#F6F1E8;
+  border:1px solid rgba(246,241,232,.58);border-radius:999px;
+  padding:6px 13px;font-family:inherit;font-size:12.5px;font-weight:600;
+  letter-spacing:.03em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  justify-self:center;white-space:nowrap;
   transition:border-color .25s ease, background .25s ease, color .25s ease;
 }
 .bgm-btn:hover{border-color:#E6C792;color:#E6C792}
@@ -553,18 +554,18 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top">통영 드림펜션</a>
+  <button type="button" class="bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
+    <span class="bgm-dot" aria-hidden="true"></span>
+    <span id="bgm-label">♪ 음악</span>
+  </button>
   <nav class="nav" aria-label="주요 메뉴">
     <a class="hide-sm" href="#rooms">객실</a>
     <a class="hide-sm" href="#reviews">후기</a>
     <a class="hide-sm" href="#location">오시는 길</a>
-    <button type="button" class="bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
-      <span class="bgm-dot" aria-hidden="true"></span>
-      <span id="bgm-label">♪ 음악</span>
-    </button>
     <a class="nav-book" href="#book">예약</a>
   </nav>
 </header>
-<audio id="site-bgm" src="audio/bgm.mp3" loop preload="none"></audio>
+<audio id="site-bgm" src="audio/bgm.mp3" autoplay loop preload="auto"></audio>
 
 <main id="top">
 
@@ -962,13 +963,37 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
   var bgmLabel = document.getElementById('bgm-label');
   if (bgmAudio && bgmBtn && bgmLabel) {
     bgmAudio.volume = 0.38;
+    var userPaused = false;
     var setBgmUI = function(on){
       bgmBtn.classList.toggle('playing', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       bgmLabel.textContent = on ? '♫ 연주 중' : '♪ 음악';
     };
+    var tryAutoPlay = function(){
+      if (userPaused || !bgmAudio.paused) return;
+      var p = bgmAudio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function(){ setBgmUI(true); }).catch(function(){ setBgmUI(false); });
+      } else {
+        setBgmUI(true);
+      }
+    };
+    tryAutoPlay();
+    var unlockOnGesture = function(ev){
+      if (bgmBtn.contains(ev.target)) return;
+      tryAutoPlay();
+      if (!bgmAudio.paused) {
+        ['pointerdown','touchstart','click','keydown'].forEach(function(t){
+          document.removeEventListener(t, unlockOnGesture, true);
+        });
+      }
+    };
+    ['pointerdown','touchstart','click','keydown'].forEach(function(t){
+      document.addEventListener(t, unlockOnGesture, {passive:true, capture:true});
+    });
     bgmBtn.addEventListener('click', function(){
       if (bgmAudio.paused) {
+        userPaused = false;
         var p = bgmAudio.play();
         if (p && typeof p.then === 'function') {
           p.then(function(){ setBgmUI(true); }).catch(function(){ setBgmUI(false); });
@@ -976,6 +1001,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
           setBgmUI(true);
         }
       } else {
+        userPaused = true;
         bgmAudio.pause();
         setBgmUI(false);
       }
