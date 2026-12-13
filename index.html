@@ -238,6 +238,16 @@ ul{padding:0;list-style:none}
   opacity:1;animation:bgmPulse 1.4s ease-in-out infinite;
 }
 @keyframes bgmPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+#snow-canvas{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;
+}
+.xmas-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 13px;margin-bottom:14px;
+  border:1px solid rgba(230,199,146,.52);border-radius:999px;
+  background:rgba(15,23,42,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:12px;letter-spacing:.08em;color:#F3DCAD;font-weight:500;
+}
 .topbar.solid{
   background:rgba(24,33,42,.86);color:#F6F1E8;
   box-shadow:0 1px 0 rgba(246,241,232,.14);
@@ -565,7 +575,8 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     <a class="nav-book" href="#book">예약</a>
   </nav>
 </header>
-<audio id="site-bgm" src="audio/bgm.mp3" autoplay loop preload="auto"></audio>
+<audio id="site-bgm" autoplay loop preload="auto"></audio>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
 <main id="top">
 
@@ -575,6 +586,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
       <img src="images/hero-sunset.jpg" alt="노을이 내려앉은 만과 언덕 아래 통영 드림펜션 전경" width="945" height="549" fetchpriority="high">
     </div>
     <div class="hero-inner">
+      <p class="xmas-badge" id="xmas-badge">✨ Season’s Greetings · 따뜻한 크리스마스와 연말</p>
       <p class="eyebrow">Tongyeong · Ocean Spa Stay</p>
       <h1>바다를 마주한<br>오롯한 쉼</h1>
       <p class="hero-sub">다섯 개의 객실, 네 개의 노천 스파.<br>통영의 조용한 만 끝에서.</p>
@@ -958,10 +970,54 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     });
   });
 
+  var isYearEnd = Date.now() <= new Date('2026-12-31T23:59:59+09:00').getTime();
+  var xmasBadge = document.getElementById('xmas-badge');
+  if (xmasBadge && !isYearEnd) xmasBadge.style.display = 'none';
+
+  var snowCanvas = document.getElementById('snow-canvas');
+  if (snowCanvas && isYearEnd) {
+    var ctx = snowCanvas.getContext('2d');
+    var flakes = [];
+    var resizeSnow = function(){
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    };
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow, {passive:true});
+    for (var i = 0; i < 48; i++) {
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.4 + Math.random() * 2.4,
+        vy: 0.45 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.4,
+        a: 0.25 + Math.random() * 0.45
+      });
+    }
+    var drawSnow = function(){
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (var j = 0; j < flakes.length; j++) {
+        var f = flakes[j];
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > snowCanvas.height + 6) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = snowCanvas.width + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    };
+    requestAnimationFrame(drawSnow);
+  }
+
   var bgmAudio = document.getElementById('site-bgm');
   var bgmBtn = document.getElementById('bgm-toggle');
   var bgmLabel = document.getElementById('bgm-label');
   if (bgmAudio && bgmBtn && bgmLabel) {
+    bgmAudio.src = isYearEnd ? 'audio/carol.mp3' : 'audio/moonlight.mp3';
     bgmAudio.volume = 0.38;
     var userPaused = false;
     var setBgmUI = function(on){
