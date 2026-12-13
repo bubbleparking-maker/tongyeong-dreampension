@@ -219,6 +219,24 @@ ul{padding:0;list-style:none}
   border:1.5px solid rgba(246,241,232,.85);padding:8px 18px;border-radius:2px;
   font-size:15px;font-weight:700;letter-spacing:.12em;opacity:1;color:#FFFFFF;
 }
+.bgm-btn{
+  appearance:none;background:rgba(15,23,42,.38);color:#F6F1E8;
+  border:1px solid rgba(246,241,232,.48);border-radius:999px;
+  padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:500;
+  letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:border-color .25s ease, background .25s ease, color .25s ease;
+}
+.bgm-btn:hover{border-color:#E6C792;color:#E6C792}
+.bgm-btn.playing{
+  border-color:#E6C792;background:rgba(230,199,146,.16);color:#E6C792;
+}
+.bgm-dot{
+  width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6;
+}
+.bgm-btn.playing .bgm-dot{
+  opacity:1;animation:bgmPulse 1.4s ease-in-out infinite;
+}
+@keyframes bgmPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
 .topbar.solid{
   background:rgba(24,33,42,.86);color:#F6F1E8;
   box-shadow:0 1px 0 rgba(246,241,232,.14);
@@ -539,9 +557,14 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     <a class="hide-sm" href="#rooms">객실</a>
     <a class="hide-sm" href="#reviews">후기</a>
     <a class="hide-sm" href="#location">오시는 길</a>
+    <button type="button" class="bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
+      <span class="bgm-dot" aria-hidden="true"></span>
+      <span id="bgm-label">♪ 음악</span>
+    </button>
     <a class="nav-book" href="#book">예약</a>
   </nav>
 </header>
+<audio id="site-bgm" src="audio/bgm.mp3" loop preload="none"></audio>
 
 <main id="top">
 
@@ -933,6 +956,31 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
       }
     });
   });
+
+  var bgmAudio = document.getElementById('site-bgm');
+  var bgmBtn = document.getElementById('bgm-toggle');
+  var bgmLabel = document.getElementById('bgm-label');
+  if (bgmAudio && bgmBtn && bgmLabel) {
+    bgmAudio.volume = 0.38;
+    var setBgmUI = function(on){
+      bgmBtn.classList.toggle('playing', on);
+      bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bgmLabel.textContent = on ? '♫ 연주 중' : '♪ 음악';
+    };
+    bgmBtn.addEventListener('click', function(){
+      if (bgmAudio.paused) {
+        var p = bgmAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function(){ setBgmUI(true); }).catch(function(){ setBgmUI(false); });
+        } else {
+          setBgmUI(true);
+        }
+      } else {
+        bgmAudio.pause();
+        setBgmUI(false);
+      }
+    });
+  }
 })();
 </script>
 </body>
