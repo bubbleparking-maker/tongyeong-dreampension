@@ -457,20 +457,25 @@ section[id]{scroll-margin-top:80px}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.2vw,16px);margin-top:clamp(24px,4.5vw,36px);max-width:360px}
+.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.2vw,16px);margin-top:clamp(24px,4.5vw,36px);max-width:380px;align-items:start}
 .book-btn{
-  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  width:100%;padding:0;background:none;border:0;
+  transition:transform .3s ease;
+}
+.book-circle{
+  position:relative;display:flex;justify-content:center;align-items:center;
   aspect-ratio:1/1;width:100%;border-radius:50%;
-  border:1.5px solid rgba(246,241,232,.45);background:rgba(255,255,255,.04);padding:0;overflow:hidden;
-  transition:background .3s ease,border-color .3s ease,transform .3s ease;
+  border:1.5px solid rgba(246,241,232,.48);background:rgba(255,255,255,.05);overflow:hidden;
+  transition:background .3s ease,border-color .3s ease;
 }
-.book-btn .ring-svg{width:100%;height:100%;display:block}
-.book-btn .ring-txt{
-  font-family:Pretendard,sans-serif;font-size:19px;font-weight:900;
-  fill:#FFFFFF;letter-spacing:.04em;
-  paint-order:stroke;stroke:rgba(11,17,30,.75);stroke-width:2px;
+.book-circle .ring-svg{width:100%;height:100%;display:block}
+.book-label{
+  font-family:Pretendard,sans-serif;font-size:clamp(10.5px,2.7vw,13px);font-weight:700;
+  color:#FFFFFF;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;
 }
-.book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.6);transform:translateY(-2px)}
+.book-btn:hover{transform:translateY(-2px)}
+.book-btn:hover .book-circle{background:rgba(246,241,232,.1);border-color:rgba(246,241,232,.7)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
 .book-btn.primary span{color:rgba(20,16,10,.7)}
 .book-btn.primary:hover{background:#c7a06a;border-color:#c7a06a}
@@ -922,41 +927,45 @@ main img:not(.no-zoom){cursor:zoom-in}
 
       <div class="book-grid reveal d1">
         <a class="book-btn" href="https://www.agoda.com/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener" aria-label="Book on Agoda">
-          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-1" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
-            <text class="ring-txt"><textPath href="#arc-en-1" startOffset="50%" text-anchor="middle">Agoda</textPath></text>
-            <g transform="translate(38,52) scale(0.92)">
-              <rect width="48" height="48" rx="11" fill="#2A7DE1"/>
-              <circle cx="14" cy="31" r="4.2" fill="#FF5A5F"/>
-              <circle cx="24" cy="31" r="4.2" fill="#FFB400"/>
-              <circle cx="34" cy="31" r="4.2" fill="#00A699"/>
-              <path d="M24 12.4l8.4 12H15.6z" fill="#fff"/>
-            </g>
-          </svg>
+          <span class="book-circle">
+            <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="translate(25.2,25.2) scale(1.45)">
+                <rect width="48" height="48" rx="11" fill="#2A7DE1"/>
+                <circle cx="14" cy="31" r="4.2" fill="#FF5A5F"/>
+                <circle cx="24" cy="31" r="4.2" fill="#FFB400"/>
+                <circle cx="34" cy="31" r="4.2" fill="#00A699"/>
+                <path d="M24 12.4l8.4 12H15.6z" fill="#fff"/>
+              </g>
+            </svg>
+          </span>
+          <span class="book-label">Agoda</span>
         </a>
         <a class="book-btn" href="https://www.hotelscombined.co.kr/Hotel/Dream_Pension.htm" target="_blank" rel="noopener" aria-label="Book on HotelsCombined">
-          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-2" d="M 10,68 A 50,50 0 0,1 110,68"/></defs>
-            <text class="ring-txt" style="font-size:14px;letter-spacing:0"><textPath href="#arc-en-2" startOffset="50%" text-anchor="middle">HotelsCombined</textPath></text>
-            <g transform="translate(38,52) scale(0.92)">
-              <rect width="48" height="48" rx="11" fill="#0077C8"/>
-              <path d="M14 13h5.4v8.6h9.2V13H34v22h-5.4v-8.8h-9.2V35H14z" fill="#fff"/>
-            </g>
-          </svg>
+          <span class="book-circle">
+            <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="translate(25.2,25.2) scale(1.45)">
+                <rect width="48" height="48" rx="11" fill="#0077C8"/>
+                <path d="M14 13h5.4v8.6h9.2V13H34v22h-5.4v-8.8h-9.2V35H14z" fill="#fff"/>
+              </g>
+            </svg>
+          </span>
+          <span class="book-label">HotelsCombined</span>
         </a>
         <a class="book-btn" href="mailto:bubbleparking@gmail.com" aria-label="Email bubbleparking@gmail.com">
-          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-3" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
-            <text class="ring-txt"><textPath href="#arc-en-3" startOffset="50%" text-anchor="middle">Email</textPath></text>
-            <text x="60" y="90" text-anchor="middle" font-size="38">✉️</text>
-          </svg>
+          <span class="book-circle">
+            <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <text x="60" y="78" text-anchor="middle" font-size="54">✉️</text>
+            </svg>
+          </span>
+          <span class="book-label">Email</span>
         </a>
         <a class="book-btn" href="tel:+82-10-7299-1478" aria-label="Call +82-10-7299-1478">
-          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="arc-en-4" d="M 12,66 A 48,48 0 0,1 108,66"/></defs>
-            <text class="ring-txt"><textPath href="#arc-en-4" startOffset="50%" text-anchor="middle">Call</textPath></text>
-            <text x="60" y="90" text-anchor="middle" font-size="38">☎️</text>
-          </svg>
+          <span class="book-circle">
+            <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <text x="60" y="78" text-anchor="middle" font-size="54">☎️</text>
+            </svg>
+          </span>
+          <span class="book-label">Call</span>
         </a>
       </div>
 
