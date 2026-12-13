@@ -892,7 +892,7 @@ main img:not(.no-zoom){cursor:zoom-in}
 
       <div class="loc-grid">
         <figure class="loc-photo plate reveal">
-          <div class="aspect" style="aspect-ratio:16/11"><img src="images/map-around.jpg" alt="통영 드림펜션 오시는 길 약도 — 경남 통영시 도산일주로 1582" width="1280" height="880" loading="lazy" style="object-fit:contain"></div>
+          <div class="aspect" style="aspect-ratio:16/11;position:relative"><img src="images/map-around.jpg" alt="통영 드림펜션 오시는 길 약도 — 경남 통영시 도산일주로 1582" width="1280" height="880" loading="lazy" style="object-fit:contain"><svg class="route-overlay" viewBox="0 0 1280 880" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><defs><filter id="routeGlowKo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="blueGlowKo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="route-feeder" d="M 934,722 L 964,650 L 968,595 L 900,515 L 848,430 L 838,360 L 842,300" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#blueGlowKo)"/><path class="route-feeder" d="M 874,345 L 856,322 L 842,300" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#blueGlowKo)"/><path class="route-main" d="M 842,300 L 826,255 L 794,200 L 746,165 L 696,182 L 652,195 L 600,174 L 560,195 L 512,215 L 466,195 L 424,208 L 382,188 L 370,225 L 376,258 L 352,288 L 342,314 L 367,330" fill="none" stroke="#FACC15" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#routeGlowKo)"/><circle class="route-dot-halo" cx="842" cy="300" r="15" fill="rgba(250,204,21,0.45)" opacity="0"/><circle class="route-dot" cx="842" cy="300" r="7.5" fill="#FFFFFF" stroke="#D97706" stroke-width="3" opacity="0"/><g class="route-pill" transform="translate(575,126)" opacity="0"><rect x="-94" y="-22" width="188" height="44" rx="22" fill="rgba(11,17,30,0.84)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/><text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard,sans-serif" font-size="20" font-weight="800">약 15분 · 14번 국도</text></g><circle class="route-arrive-ring" cx="367" cy="330" r="12" fill="none" stroke="#FACC15" stroke-width="4" opacity="0"/><g class="route-arrive-pill" transform="translate(367,274)" opacity="0"><rect x="-90" y="-21" width="180" height="42" rx="21" fill="rgba(11,17,30,0.88)" stroke="#FACC15" stroke-width="2.2"/><text x="0" y="7" text-anchor="middle" fill="#FDE047" font-family="Pretendard,sans-serif" font-size="19" font-weight="800">통영 드림펜션 도착</text></g></svg></div>
           <figcaption>오시는 길 약도 · 경남 통영시 도산일주로 1582</figcaption>
         </figure>
 
@@ -1424,7 +1424,64 @@ main img:not(.no-zoom){cursor:zoom-in}
     }
     window.scrollTo(0, 0);
     reobserve();
+    if (window.__initRouteAnim) window.__initRouteAnim();
   });
+})();
+(function(){
+  var rafId = 0;
+  function initRouteAnim(){
+    if (rafId) cancelAnimationFrame(rafId);
+    var svg = document.querySelector('svg.route-overlay');
+    if (!svg) return;
+    var feeders = Array.from(svg.querySelectorAll('.route-feeder'));
+    var main = svg.querySelector('.route-main');
+    var dot = svg.querySelector('.route-dot');
+    var halo = svg.querySelector('.route-dot-halo');
+    var pill = svg.querySelector('.route-pill');
+    var ring = svg.querySelector('.route-arrive-ring');
+    var apill = svg.querySelector('.route-arrive-pill');
+    if (!main) return;
+    var fLens = feeders.map(function(p){ var l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; return l; });
+    var mLen = main.getTotalLength();
+    main.style.strokeDasharray = mLen;
+    main.style.strokeDashoffset = mLen;
+    var CYCLE = 6800;
+    var start = null;
+    function ease(t){ return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+    function step(ts){
+      if (!start) start = ts;
+      var elapsed = (ts - start) % CYCLE;
+      var fade = elapsed > 6100 ? Math.max(0, 1 - (elapsed - 6100)/700) : 1;
+      svg.style.opacity = fade;
+      var fp = Math.min(1, elapsed / 1400);
+      feeders.forEach(function(p, i){ p.style.strokeDashoffset = fLens[i] * (1 - ease(fp)); });
+      var mp = elapsed < 1100 ? 0 : Math.min(1, (elapsed - 1100) / 3300);
+      var me = ease(mp);
+      main.style.strokeDashoffset = mLen * (1 - me);
+      if (mp > 0 && mp < 1) {
+        var pt = main.getPointAtLength(me * mLen);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+        dot.setAttribute('opacity', '1'); halo.setAttribute('opacity', '1');
+      } else {
+        dot.setAttribute('opacity', mp >= 1 ? '0.9' : '0');
+        halo.setAttribute('opacity', '0');
+      }
+      if (pill) pill.setAttribute('opacity', elapsed >= 1500 ? String(Math.min(1, (elapsed - 1500)/400)) : '0');
+      if (elapsed >= 4400) {
+        var ap = Math.min(1, (elapsed - 4400) / 900);
+        if (ring) { ring.setAttribute('r', String(10 + ap * 24)); ring.setAttribute('opacity', String(1 - ap)); }
+        if (apill) apill.setAttribute('opacity', String(Math.min(1, (elapsed - 4400)/350)));
+      } else {
+        if (ring) ring.setAttribute('opacity', '0');
+        if (apill) apill.setAttribute('opacity', '0');
+      }
+      rafId = requestAnimationFrame(step);
+    }
+    rafId = requestAnimationFrame(step);
+  }
+  window.__initRouteAnim = initRouteAnim;
+  initRouteAnim();
 })();
 </script>
 </body>
