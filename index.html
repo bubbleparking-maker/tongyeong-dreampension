@@ -443,10 +443,11 @@ section[id]{scroll-margin-top:80px}
 /* ---------- reviews ---------- */
 .reviews{background:var(--paper)}
 .score-row{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair-soft);
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair-soft);
   border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
   margin-top:clamp(30px,6vw,44px);
 }
+@media(min-width:640px){.score-row{grid-template-columns:repeat(4,1fr)}}
 .score{background:var(--paper);padding:20px 6px;text-align:center}
 .score .src{font-size:11px;letter-spacing:.1em;color:var(--muted)}
 .score .val{
@@ -660,6 +661,7 @@ main img:not(.no-zoom){cursor:zoom-in}
         <span>야놀자<b>5.0</b> <small style="color:rgba(250,248,245,.92);font-size:13.5px;font-weight:500">(후기 613개)</small></span>
         <span>네이버<b>4.9</b> <small style="color:rgba(250,248,245,.92);font-size:13.5px;font-weight:500">(리뷰 746개)</small></span>
         <span>여기어때<b>9.9</b></span>
+        <span>아고다<b>9.2</b> <small style="color:rgba(250,248,245,.92);font-size:13.5px;font-weight:500">(후기 85개)</small></span>
       </div>
       <a class="scroll" href="#story"><span>SCROLL</span><i></i></a>
     </div>
@@ -827,13 +829,14 @@ main img:not(.no-zoom){cursor:zoom-in}
     <div class="wrap">
       <div class="chapter-head reveal">
         <p class="eyebrow">05 — Guest Notes</p>
-        <h2>1,415개의 후기가<br>남긴 말</h2>
+        <h2>1,500여 개의 후기가<br>남긴 말</h2>
       </div>
 
       <div class="score-row reveal">
         <div class="score"><p class="src">야놀자 · 후기 613개</p><p class="val">5.0</p></div>
         <div class="score"><p class="src">네이버 · 리뷰 746개</p><p class="val">4.9</p></div>
         <div class="score"><p class="src">여기어때</p><p class="val">9.9<em>/10</em></p></div>
+        <div class="score"><p class="src">아고다 · 후기 85개</p><p class="val">9.2<em>/10</em></p></div>
       </div>
 
       <div class="review-body">
