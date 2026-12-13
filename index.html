@@ -1150,13 +1150,26 @@ main img:not(.no-zoom){cursor:zoom-in}
       lbImg.alt = img.alt || '';
       lbCap.textContent = img.alt || '';
       resetZoom();
+      if (!lb.classList.contains('open')) {
+        try { history.pushState({ lb: 1 }, ''); } catch (_) {}
+      }
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     };
-    var closeLb = function(){
+    var hideLb = function(){
       lb.classList.remove('open');
       document.body.style.overflow = '';
     };
+    var closeLb = function(){
+      if (!lb.classList.contains('open')) return;
+      hideLb();
+      if (history.state && history.state.lb) {
+        try { history.back(); } catch (_) {}
+      }
+    };
+    window.addEventListener('popstate', function(){
+      if (lb.classList.contains('open')) hideLb();
+    });
     document.addEventListener('click', function(e){
       if (e.target.closest('a, button, summary, .lb, .hero-media')) return;
       var img = e.target.closest('img');
