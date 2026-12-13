@@ -566,7 +566,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
   <a class="brand" href="#top">통영 드림펜션</a>
   <button type="button" class="bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
     <span class="bgm-dot" aria-hidden="true"></span>
-    <span id="bgm-label">♪ 음악</span>
+    <span id="bgm-label">Music</span>
   </button>
   <nav class="nav" aria-label="주요 메뉴">
     <a class="hide-sm" href="#rooms">객실</a>
@@ -1017,7 +1017,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     var setBgmUI = function(on){
       bgmBtn.classList.toggle('playing', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      bgmLabel.textContent = on ? (isYearEnd ? '♫ 캐롤 중' : '♫ 연주 중') : (isYearEnd ? '♪ 캐롤' : '♪ 음악');
+      bgmLabel.textContent = 'Music';
     };
     setBgmUI(false);
     var tryAutoPlay = function(){
