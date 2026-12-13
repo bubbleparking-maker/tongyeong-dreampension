@@ -187,11 +187,11 @@ ul{padding:0;list-style:none}
   position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;
 }
 .xmas-badge{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:5px 13px;margin-bottom:14px;
+  display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:center;text-align:center;gap:7px;
+  padding:6px 15px;margin:0 auto 16px;
   border:1px solid rgba(230,199,146,.52);border-radius:999px;
   background:rgba(15,23,42,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  font-size:12px;letter-spacing:.08em;color:#F3DCAD;font-weight:500;
+  font-size:12px;letter-spacing:.06em;color:#F3DCAD;font-weight:500;
 }
 .topbar.solid{
   background:rgba(24,33,42,.86);color:#F6F1E8;
@@ -208,7 +208,7 @@ ul{padding:0;list-style:none}
   position:relative;min-height:640px;height:100svh;max-height:1000px;
   display:flex;flex-direction:column;justify-content:space-between;
   background:var(--navy);color:#F7F2E9;overflow:hidden;
-  padding:calc(74px + env(safe-area-inset-top)) var(--pad) calc(22px + env(safe-area-inset-bottom));
+  padding:calc(74px + env(safe-area-inset-top)) var(--pad) calc(68px + env(safe-area-inset-bottom));
 }
 section[id]{scroll-margin-top:80px}
 .hero-media{position:absolute;inset:0}
@@ -594,7 +594,6 @@ main img:not(.no-zoom){cursor:zoom-in}
     </div>
     <div class="hero-inner">
       <p class="xmas-badge" id="xmas-badge">✨ Season’s Greetings · Warm Winter by the Sea</p>
-      <p class="eyebrow">Tongyeong · Ocean Spa Stay</p>
       <h1>Quiet Rest<br>Facing the Sea</h1>
       <p class="hero-sub">The ocean framed in every window, a warm open-air spa.<br>At the peaceful edge of a Tongyeong bay.</p>
     </div>
