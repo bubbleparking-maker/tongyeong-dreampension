@@ -646,7 +646,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     <a class="hide-sm" href="#rooms">객실</a>
     <a class="hide-sm" href="#reviews">후기</a>
     <a class="hide-sm" href="#location">오시는 길</a>
-    <a class="nav-lang" href="en.html" aria-label="English version">English</a>
+    <button type="button" class="nav-lang" id="lang-toggle" aria-label="English version" style="background:transparent;cursor:pointer;font-family:inherit">English</button>
     <a class="nav-book" href="#book">예약</a>
   </nav>
 </header>
@@ -1333,6 +1333,66 @@ main img:not(.no-zoom){cursor:zoom-in}
     });
     lbImg.addEventListener('dblclick', function(){ setScale(scale > 1.2 ? 1 : 2.2); });
   }
+})();
+</script>
+<script src="en-content.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('lang-toggle');
+  if (!btn) return;
+  var brandEl = document.querySelector('.topbar .brand');
+  var bookEl = document.querySelector('.topbar .nav-book');
+  var navLinks = document.querySelectorAll('.topbar .nav .hide-sm');
+  var koSnap = null;
+  var isEn = false;
+  var reobserve = function(){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    var isYearEnd = Date.now() <= new Date('2026-12-31T23:59:59+09:00').getTime();
+    var xb = document.getElementById('xmas-badge');
+    if (xb && !isYearEnd) xb.style.display = 'none';
+  };
+  btn.addEventListener('click', function(){
+    if (location.hostname === 'bubbleparking-maker.github.io') {
+      location.href = 'en.html';
+      return;
+    }
+    if (!window.__EN_PAGE__) return;
+    var mainEl = document.getElementById('top');
+    var footEl = document.querySelector('footer');
+    var barEl = document.querySelector('nav.bookbar');
+    if (!mainEl || !footEl || !barEl) return;
+    if (!koSnap) {
+      koSnap = {
+        brand: brandEl ? brandEl.textContent : '',
+        book: bookEl ? bookEl.textContent : '',
+        nav: Array.from(navLinks).map(function(a){ return a.textContent; }),
+        main: mainEl.outerHTML,
+        footer: footEl.outerHTML,
+        bookbar: barEl.outerHTML
+      };
+    }
+    if (!isEn) {
+      mainEl.outerHTML = window.__EN_PAGE__.main;
+      footEl.outerHTML = window.__EN_PAGE__.footer;
+      barEl.outerHTML = window.__EN_PAGE__.bookbar;
+      if (brandEl) brandEl.textContent = window.__EN_PAGE__.brand;
+      if (bookEl) bookEl.textContent = window.__EN_PAGE__.bookLabel;
+      ['Rooms','Reviews','Location'].forEach(function(t, i){ if (navLinks[i]) navLinks[i].textContent = t; });
+      btn.textContent = window.__EN_PAGE__.langLabel;
+      isEn = true;
+    } else {
+      mainEl.outerHTML = koSnap.main;
+      footEl.outerHTML = koSnap.footer;
+      barEl.outerHTML = koSnap.bookbar;
+      if (brandEl) brandEl.textContent = koSnap.brand;
+      if (bookEl) bookEl.textContent = koSnap.book;
+      koSnap.nav.forEach(function(t, i){ if (navLinks[i]) navLinks[i].textContent = t; });
+      btn.textContent = 'English';
+      isEn = false;
+    }
+    window.scrollTo(0, 0);
+    reobserve();
+  });
 })();
 </script>
 </body>
