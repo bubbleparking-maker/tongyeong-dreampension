@@ -136,14 +136,6 @@ ul{padding:0;list-style:none}
   transition:background .45s ease,color .45s ease,box-shadow .45s ease,padding .45s ease;
 }
 .topbar .brand{font-family:Hahmlet,serif;font-size:17px;letter-spacing:.06em;justify-self:start;white-space:nowrap}
-@media (max-width:520px){
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
-  .topbar .brand{font-size:14.5px;letter-spacing:.02em;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .bgm-btn{width:34px;height:34px;flex-shrink:0}
-  .topbar .nav{gap:5px;flex-shrink:0}
-  .topbar .nav .nav-lang{padding:5px 8px;font-size:11.5px;letter-spacing:.04em}
-  .topbar .nav .nav-book{padding:5px 10px;font-size:12.5px;letter-spacing:.06em}
-}
 .topbar .brand small{
   display:block;font-family:"Bodoni Moda",serif;font-size:9px;letter-spacing:.3em;
   opacity:.72;margin-top:2px;
@@ -159,6 +151,15 @@ ul{padding:0;list-style:none}
 .topbar .nav .nav-book{
   border:1.5px solid rgba(246,241,232,.85);padding:6px 13px;border-radius:2px;
   font-size:14px;font-weight:700;letter-spacing:.1em;opacity:1;color:#FFFFFF;white-space:nowrap;
+}
+@media (max-width:520px){
+  html,body{overflow-x:clip;max-width:100%}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+  .topbar .brand{font-size:14px;letter-spacing:.01em;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .bgm-btn{width:34px;height:34px;flex-shrink:0}
+  .topbar .nav{gap:5px;flex-shrink:0}
+  .topbar .nav .nav-lang{padding:5px 8px;font-size:11.5px;letter-spacing:.04em}
+  .topbar .nav .nav-book{padding:5px 9px;font-size:12px;letter-spacing:.05em}
 }
 .bgm-btn{
   appearance:none;background:rgba(15,23,42,.58);color:#F3DCAD;
