@@ -515,16 +515,16 @@ section[id]{scroll-margin-top:80px}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,18px);margin-top:clamp(28px,5vw,40px);max-width:560px}
+.book-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.8vw,16px);margin-top:clamp(28px,5vw,40px);max-width:620px}
 .book-btn{
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;
   aspect-ratio:1/1;width:100%;border-radius:50%;
-  border:1px solid rgba(246,241,232,.28);padding:8px 4px;
+  border:1px solid rgba(246,241,232,.28);padding:6px 2px;
   transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
-.book-btn .ch-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.book-btn .ch-ico{width:clamp(24px,6.5vw,32px);height:clamp(24px,6.5vw,32px);flex:none;display:block;border-radius:8px}
-.book-btn b{font-size:clamp(12px,3.2vw,16px);font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.book-btn .ch-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.book-btn .ch-ico{width:clamp(20px,5.6vw,30px);height:clamp(20px,5.6vw,30px);flex:none;display:block;border-radius:7px}
+.book-btn b{font-size:clamp(10.5px,2.8vw,15px);font-weight:700;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
 .book-btn span{font-size:clamp(9px,2.2vw,11px);font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.88);white-space:nowrap}
 .book-btn:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.55);transform:translateY(-2px)}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
@@ -924,7 +924,7 @@ main img:not(.no-zoom){cursor:zoom-in}
         </details>
         <details class="faq-item">
           <summary>예약은 어디서 하나요?</summary>
-          <p>네이버, 여기어때, 야놀자에서 실시간으로 예약하시거나 전화 010-7299-1478로 문의하실 수 있습니다. 현장에서는 제로페이 결제도 가능합니다.</p>
+          <p>네이버, 여기어때, 야놀자, 아고다에서 실시간으로 예약하시거나 전화 010-7299-1478로 문의하실 수 있습니다. 현장에서는 제로페이 결제도 가능합니다.</p>
         </details>
         <details class="faq-item">
           <summary>제로페이 현장결제도 가능한가요?</summary>
@@ -944,7 +944,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       <div class="reveal">
         <p class="eyebrow">08 — Reserve</p>
         <h2>머무실 날을<br>정하셨다면</h2>
-        <p class="lead">네이버·야놀자·여기어때에서 실시간으로 예약하시거나, 전화로 문의하세요. 입실은 오후 3시부터이며 제로페이 현장결제도 가능합니다.</p>
+        <p class="lead">네이버·야놀자·여기어때·아고다에서 실시간으로 예약하시거나, 전화로 문의하세요. 입실은 오후 3시부터이며 제로페이 현장결제도 가능합니다.</p>
       </div>
 
       <div class="book-grid reveal d1">
@@ -966,8 +966,14 @@ main img:not(.no-zoom){cursor:zoom-in}
             <b>여기어때</b>
           </div>
         </a>
+        <a class="book-btn" href="https://www.agoda.com/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener">
+          <div class="ch-row">
+            <svg class="ch-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#5392F9"/><circle cx="7" cy="15.5" r="2.1" fill="#FF5A5F"/><circle cx="12" cy="15.5" r="2.1" fill="#FFB400"/><circle cx="17" cy="15.5" r="2.1" fill="#00A699"/><path d="M12 6.2l4.2 6H7.8z" fill="#fff"/></svg>
+            <b>아고다</b>
+          </div>
+        </a>
         <a class="book-btn" href="tel:010-7299-1478" aria-label="전화 예약 010-7299-1478">
-          <span style="font-size:clamp(24px,6.5vw,32px);line-height:1" aria-hidden="true">☎️</span>
+          <span style="font-size:clamp(22px,5.6vw,30px);line-height:1" aria-hidden="true">☎️</span>
         </a>
       </div>
     </div>
