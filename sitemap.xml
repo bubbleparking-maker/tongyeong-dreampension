@@ -1,22 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bubbleparking-maker.github.io/tongyeong-dreampension/</loc>
-    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://bubbleparking-maker.github.io/tongyeong-dreampension/images/hero-sunset.jpg</image:loc>
-      <image:title>통영 드림펜션 노을 전경</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://bubbleparking-maker.github.io/tongyeong-dreampension/images/06-spa-ocean.jpg</image:loc>
-      <image:title>객실 오션뷰 스파</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://bubbleparking-maker.github.io/tongyeong-dreampension/images/07-bbq-table.jpg</image:loc>
-      <image:title>개별 바베큐룸</image:title>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

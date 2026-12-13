@@ -16,6 +16,8 @@
 <meta name="keywords" content="통영 바닷가 스파 바베큐, 통영 바닷가 가족 바베큐, 통영 바닷가 단체 바베큐, 통영 가족룸 펜션, 통영 단체 펜션, 통영 바닷가 펜션, 통영 바닷가 노천스파, 통영 펜션, 통영 펜션 추천, 통영 오션뷰 펜션, 통영 스파 펜션, 통영 노천스파, 통영 개별바베큐 펜션, 통영 비오는날 바베큐, 통영 비바람 바베큐, 사계절 개별바베큐, 통영 조용한 펜션, 통영 한적한 펜션, 통영 힐링 펜션, 통영 커플 펜션, 통영 가족 펜션, 통영 복층 펜션, 통영 바다 앞 펜션, 통영 노을 펜션, 통영 여행 숙소, 통영 드림펜션">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
+<link rel="alternate" hreflang="ko" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
+<link rel="alternate" hreflang="en" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
 <meta property="og:url" content="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
@@ -213,12 +215,17 @@ ul{padding:0;list-style:none}
   display:block;font-family:"Bodoni Moda",serif;font-size:9px;letter-spacing:.3em;
   opacity:.72;margin-top:2px;
 }
-.topbar .nav{display:flex;align-items:center;gap:22px;font-size:12.5px;letter-spacing:.02em;justify-self:end}
+.topbar .nav{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.02em;justify-self:end}
+@media (min-width:760px){ .topbar .nav{gap:20px} }
 .topbar .nav a{opacity:.86}
 .topbar .nav a:hover{opacity:1}
+.topbar .nav .nav-lang{
+  border:1px solid rgba(230,199,146,.55);padding:6px 10px;border-radius:2px;
+  font-size:12px;font-weight:700;letter-spacing:.08em;color:#F3DCAD;opacity:1;white-space:nowrap;
+}
 .topbar .nav .nav-book{
-  border:1.5px solid rgba(246,241,232,.85);padding:8px 18px;border-radius:2px;
-  font-size:15px;font-weight:700;letter-spacing:.12em;opacity:1;color:#FFFFFF;white-space:nowrap;
+  border:1.5px solid rgba(246,241,232,.85);padding:6px 13px;border-radius:2px;
+  font-size:14px;font-weight:700;letter-spacing:.1em;opacity:1;color:#FFFFFF;white-space:nowrap;
 }
 .bgm-btn{
   appearance:none;background:rgba(15,23,42,.58);color:#F3DCAD;
@@ -628,6 +635,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     <a class="hide-sm" href="#rooms">객실</a>
     <a class="hide-sm" href="#reviews">후기</a>
     <a class="hide-sm" href="#location">오시는 길</a>
+    <a class="nav-lang" href="en.html" aria-label="English version">EN</a>
     <a class="nav-book" href="#book">예약</a>
   </nav>
 </header>
