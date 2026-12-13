@@ -334,9 +334,18 @@ section[id]{scroll-margin-top:80px}
   position:relative;background:var(--paper);padding:10px;
   border:1px solid var(--hair-soft);
 }
-.plate img{width:100%;object-fit:cover}
-.plate .aspect{position:relative}
-.plate .aspect::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 44px rgba(15,23,42,.10)}
+.plate img{width:100%;object-fit:cover;cursor:zoom-in}
+.plate .aspect{position:relative;cursor:zoom-in}
+.plate .aspect::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 44px rgba(15,23,42,.10);pointer-events:none}
+.zoom-pill{
+  position:absolute;right:12px;bottom:12px;z-index:2;pointer-events:none;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(14,22,34,.72);color:#F6F1E8;
+  border:1px solid rgba(230,199,146,.48);
+  font-size:11.5px;font-weight:500;letter-spacing:.02em;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
 .plate figcaption{
   display:flex;align-items:center;gap:8px;
   padding:12px 3px 2px;font-size:11.5px;letter-spacing:.02em;color:var(--muted);
@@ -407,9 +416,9 @@ section[id]{scroll-margin-top:80px}
 .gal figcaption::before{content:"";width:4px;height:4px;background:var(--gold);transform:rotate(45deg);flex:none}
 
 /* ---------- exterior band ---------- */
-.band{position:relative;height:clamp(300px,44vw,500px);overflow:hidden;background:var(--navy)}
+.band{position:relative;height:clamp(300px,44vw,500px);overflow:hidden;background:var(--navy);cursor:zoom-in}
 .band img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,14,24,.9) 0%,rgba(9,14,24,.42) 34%,rgba(9,14,24,0) 62%)}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,14,24,.9) 0%,rgba(9,14,24,.42) 34%,rgba(9,14,24,0) 62%);pointer-events:none}
 .band figcaption{
   position:absolute;left:0;right:0;bottom:clamp(20px,4vw,34px);z-index:2;
   max-width:var(--max);margin:0 auto;padding:0 var(--pad);
@@ -849,7 +858,7 @@ main img:not(.no-zoom){cursor:zoom-in}
 
       <div class="loc-grid">
         <figure class="loc-photo plate reveal">
-          <div class="aspect"><img src="images/map-around.jpg" alt="통영 드림펜션 오시는 길 약도 — 경남 통영시 도산일주로 1582" width="1200" height="750" loading="lazy"></div>
+          <div class="aspect"><img src="images/map-around.jpg" alt="통영 드림펜션 오시는 길 약도 — 경남 통영시 도산일주로 1582" width="1200" height="750" loading="lazy"><span class="zoom-pill" aria-hidden="true">눌러서 크게 보기</span></div>
           <figcaption>오시는 길 약도 · 경남 통영시 도산일주로 1582</figcaption>
         </figure>
 
@@ -1148,9 +1157,15 @@ main img:not(.no-zoom){cursor:zoom-in}
       lb.classList.remove('open');
       document.body.style.overflow = '';
     };
-    document.querySelectorAll('main img').forEach(function(img){
-      if (img.closest('.hero-media')) return;
-      img.addEventListener('click', function(){ openLb(img); });
+    document.addEventListener('click', function(e){
+      if (e.target.closest('a, button, summary, .lb, .hero-media')) return;
+      var img = e.target.closest('img');
+      if (!img) {
+        var box = e.target.closest('figure, .aspect, .band');
+        if (box) img = box.querySelector('img');
+      }
+      if (!img || !img.closest('main') || img.closest('.hero-media')) return;
+      openLb(img);
     });
     lbIn.addEventListener('click', function(){ setScale(scale + 0.7); });
     lbOut.addEventListener('click', function(){ setScale(scale - 0.7); });
