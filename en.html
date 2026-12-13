@@ -413,8 +413,9 @@ section[id]{scroll-margin-top:80px}
 /* ---------- location ---------- */
 .location{background:var(--ivory)}
 .loc-grid{display:grid;gap:clamp(28px,5vw,52px);margin-top:clamp(32px,6vw,50px)}
-.loc-photo .aspect{aspect-ratio:16/10}
-.loc-photo .aspect img{height:100%}
+.loc-grid > *{min-width:0;max-width:100%}
+.loc-photo .aspect{aspect-ratio:auto}
+.loc-photo .aspect img{width:100%;height:auto;object-fit:contain;display:block}
 .addr{font-family:Hahmlet,serif;font-size:clamp(17px,4vw,20px);line-height:1.7}
 .addr span{display:block;font-family:Pretendard,sans-serif;font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
 .dist{margin-top:22px;border-top:1px solid var(--hair)}
