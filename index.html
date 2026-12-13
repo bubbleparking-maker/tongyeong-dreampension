@@ -1529,20 +1529,21 @@ main img:not(.no-zoom){cursor:zoom-in}
         var t = ease(el / 2600);
         red.style.strokeDashoffset = rLen * (1 - t);
         blue.style.strokeDashoffset = bLen;
-        if (busLine) busLine.style.strokeDashoffset = busLen;
+        if (busLine) busLine.style.strokeDashoffset = busLen * (1 - t * 0.58);
         plane.setAttribute('opacity', '1');
         if (car) car.setAttribute('opacity', '0');
-        if (bus) bus.setAttribute('opacity', '0');
+        if (bus && busLine) { bus.setAttribute('opacity', '1'); moveAlong(bus, busLine, busLen, t * 0.58, 1.25); }
         moveAlong(plane, red, rLen, t, 1);
         if (ring) ring.setAttribute('opacity', '0');
       } else if (el < 4400) {
         var t2 = ease((el - 2600) / 1800);
+        var tb = 0.58 + t2 * 0.42;
         red.style.strokeDashoffset = 0;
         blue.style.strokeDashoffset = bLen * (1 - t2);
-        if (busLine) busLine.style.strokeDashoffset = busLen * (1 - t2);
+        if (busLine) busLine.style.strokeDashoffset = busLen * (1 - tb);
         plane.setAttribute('opacity', '0');
         if (car) { car.setAttribute('opacity', '1'); moveAlong(car, blue, bLen, t2, 1.35); }
-        if (bus && busLine) { bus.setAttribute('opacity', '1'); moveAlong(bus, busLine, busLen, t2, 1.25); }
+        if (bus && busLine) { bus.setAttribute('opacity', '1'); moveAlong(bus, busLine, busLen, tb, 1.25); }
         if (ring) ring.setAttribute('opacity', '0');
       } else {
         red.style.strokeDashoffset = 0;
