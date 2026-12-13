@@ -88,7 +88,7 @@
           "name": "조용하고 한적하게 쉬기 좋은 펜션인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 고요하고 한적한 통영 바다 앞에 자리한 프라이빗 오션뷰 펜션으로, 북적임 없이 오션뷰 노천스파와 사계절 개별 바베큐를 즐기며 온전한 휴식을 취하실 수 있습니다."
+            "text": "네. 고요하고 한적한 통영 바다 앞에 자리한 프라이빗 오션뷰 펜션으로, 북적임 없이 오션뷰 노천스파와 사계절 개별 바베큐를 즐기며 여유로운 휴식을 취하실 수 있습니다."
           }
         },
         {
@@ -220,8 +220,8 @@ ul{padding:0;list-style:none}
   font-size:15px;font-weight:700;letter-spacing:.12em;opacity:1;color:#FFFFFF;white-space:nowrap;
 }
 .bgm-btn{
-  appearance:none;background:rgba(15,23,42,.52);color:#F6F1E8;
-  border:1px solid rgba(246,241,232,.58);border-radius:999px;
+  appearance:none;background:rgba(15,23,42,.58);color:#F3DCAD;
+  border:1px solid rgba(230,199,146,.78);border-radius:999px;
   padding:6px 13px;font-family:inherit;font-size:12.5px;font-weight:600;
   letter-spacing:.03em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
   justify-self:center;white-space:nowrap;
@@ -606,7 +606,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
     <div class="wrap">
       <div class="story-head reveal">
         <p class="eyebrow">01 — The House</p>
-        <h2>온전한 바다와 쉼이 머무는,<br>통영 드림펜션</h2>
+        <h2>고요한 바다와 쉼이 머무는,<br>통영 드림펜션</h2>
         <div class="rule"><span>SINCE 2019</span></div>
       </div>
       <div class="story-body reveal d1">
@@ -840,7 +840,7 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
         </details>
         <details class="faq-item">
           <summary>조용하고 한적하게 쉬기 좋은 펜션인가요?</summary>
-          <p>네. 고요하고 한적한 통영 바다 앞에 자리한 프라이빗 오션뷰 펜션으로, 북적임 없이 오션뷰 노천스파와 사계절 개별 바베큐를 즐기며 온전한 휴식을 취하실 수 있습니다.</p>
+          <p>네. 고요하고 한적한 통영 바다 앞에 자리한 프라이빗 오션뷰 펜션으로, 북적임 없이 오션뷰 노천스파와 사계절 개별 바베큐를 즐기며 여유로운 휴식을 취하실 수 있습니다.</p>
         </details>
         <details class="faq-item">
           <summary>노천 스파는 어느 객실에 있나요?</summary>
@@ -1040,12 +1040,12 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
       if (bgmBtn.contains(ev.target)) return;
       tryAutoPlay();
       if (!bgmAudio.paused) {
-        ['pointerdown','touchstart','click','keydown'].forEach(function(t){
+        ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(t){
           document.removeEventListener(t, unlockOnGesture, true);
         });
       }
     };
-    ['pointerdown','touchstart','click','keydown'].forEach(function(t){
+    ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(t){
       document.addEventListener(t, unlockOnGesture, {passive:true, capture:true});
     });
     bgmBtn.addEventListener('click', function(){
