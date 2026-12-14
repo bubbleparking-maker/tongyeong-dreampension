@@ -923,10 +923,11 @@ main img:not(.no-zoom){cursor:zoom-in}
         <p class="eyebrow">08 — Reserve</p>
         <h2>Ready to Choose<br>Your Dates?</h2>
         <p class="lead">Book online via Agoda or HotelsCombined, or email <a href="mailto:bubbleparking@gmail.com" style="color:#F3DCAD;text-decoration:underline;text-underline-offset:3px">bubbleparking@gmail.com</a> if you have any questions. Check-in is from 3:00 PM.</p>
+        <p class="kst-time" id="kst-clock" style="margin:16px auto 0;display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(243,220,173,.12);border:1px solid rgba(243,220,173,.3);color:#F3DCAD;font-size:13.5px;font-weight:600;letter-spacing:.02em">🕒 Current Korea Time (KST): <span id="kst-now"></span></p>
       </div>
 
       <div class="book-grid en-grid reveal d1">
-        <a class="book-btn" href="https://www.agoda.com/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener" aria-label="Book on Agoda">
+        <a class="book-btn" href="https://www.agoda.com/en-us/dream-pension/hotel/tongyeong-si-kr.html" target="_blank" rel="noopener" aria-label="Book on Agoda">
           <span class="book-circle">
             <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
               <g transform="translate(25.2,25.2) scale(1.45)">
@@ -940,7 +941,7 @@ main img:not(.no-zoom){cursor:zoom-in}
           </span>
           <span class="book-label">Agoda</span>
         </a>
-        <a class="book-btn" href="https://www.hotelscombined.co.kr/Hotel/Dream_Pension.htm" target="_blank" rel="noopener" aria-label="Book on HotelsCombined">
+        <a class="book-btn" href="https://www.hotelscombined.com/hotels/Dream-Pension,Tongyeong,South-Korea-p439083-h4927819" target="_blank" rel="noopener" aria-label="Book on HotelsCombined">
           <span class="book-circle">
             <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
               <g transform="translate(25.2,25.2) scale(1.45)">
@@ -1422,6 +1423,21 @@ main img:not(.no-zoom){cursor:zoom-in}
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+})();
+(function(){
+  var el = document.getElementById('kst-now');
+  if (!el) return;
+  function updateKst(){
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric', month: 'short', day: 'numeric', weekday: 'short',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      }).format(new Date());
+    } catch(e) {}
+  }
+  updateKst();
+  setInterval(updateKst, 1000);
 })();
 </script>
 </body>

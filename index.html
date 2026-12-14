@@ -16,34 +16,28 @@
 <meta name="keywords" content="통영 바닷가 스파 바베큐, 통영 바닷가 가족 바베큐, 통영 바닷가 단체 바베큐, 통영 가족룸 펜션, 통영 단체 펜션, 통영 바닷가 펜션, 통영 바닷가 노천스파, 통영 펜션, 통영 펜션 추천, 통영 오션뷰 펜션, 통영 스파 펜션, 통영 노천스파, 통영 개별바베큐 펜션, 통영 비오는날 바베큐, 통영 비바람 바베큐, 사계절 개별바베큐, 통영 조용한 펜션, 통영 한적한 펜션, 통영 힐링 펜션, 통영 커플 펜션, 통영 가족 펜션, 통영 복층 펜션, 통영 바다 앞 펜션, 통영 노을 펜션, 통영 여행 숙소, 통영 드림펜션">
 <meta name="naver-site-verification" content="a520b977c9a3135c4fd10b4cf79f7ccd4469a443" />
 <meta name="theme-color" content="#0F172A">
-<link rel="canonical" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
-<link rel="alternate" hreflang="ko" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
-<link rel="alternate" hreflang="en" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
 <meta property="og:url" content="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
 <meta property="og:title" content="통영 드림펜션 — 고요한 바다 앞 오션뷰 노천스파 · 사계절 개별바베큐">
 <meta property="og:description" content="고요하고 한적한 통영 바다 앞, 오션뷰 노천 스파(201~204호)와 사계절 비바람에도 가능한 객실별 개별 바베큐.">
 <meta property="og:image" content="https://bubbleparking-maker.github.io/tongyeong-dreampension/images/hero-sunset.jpg">
-<meta property="og:site_name" content="통영 드림펜션">
-<meta property="og:locale" content="ko_KR">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "LodgingBusiness",
-      "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#lodging",
+      "@id": "https://www.tydream.net/#lodging",
       "name": "통영 드림펜션",
       "alternateName": "Tongyeong Dream Pension",
-      "url": "https://bubbleparking-maker.github.io/tongyeong-dreampension/",
+      "url": "http://www.tydream.net",
       "telephone": "+82-10-7299-1478",
       "description": "고요하고 한적한 통영 바닷가 앞에 자리한 프라이빗 오션뷰 노천스파·가족 펜션. 201~204호에 오션뷰 노천스파와 별도의 실내 개별 바베큐룸을, 35평형 VIP 가족룸(방 2·화장실 2)에 최대 10명이 넉넉히 머물 수 있는 공간과 개별 테라스 바베큐를 갖추어 사계절 내내 비나 바람이 불어도 편안하게 바베큐를 즐길 수 있습니다.",
       "image": [
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/hero-sunset.jpg",
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/06-spa-ocean.jpg",
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/07-bbq-table.jpg",
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/14-guest-sunset-spa.jpg"
+        "https://www.tydream.net/images/hero-sunset.jpg",
+        "https://www.tydream.net/images/06-spa-ocean.jpg",
+        "https://www.tydream.net/images/07-bbq-table.jpg",
+        "https://www.tydream.net/images/14-guest-sunset-spa.jpg"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -72,12 +66,12 @@
         "https://www.instagram.com/bubbleparking",
         "https://m.place.naver.com/accommodation/32618559/home",
         "https://www.yeogi.com/domestic-accommodations/85201",
-        "https://nol.yanolja.com/reviews/domestic/3002791"
+        "https://nol.yanolja.com/stay/domestic/3002791"
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#faq",
+      "@id": "https://www.tydream.net/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -985,7 +979,7 @@ main img:not(.no-zoom){cursor:zoom-in}
           </span>
           <span class="book-label">네이버</span>
         </a>
-        <a class="book-btn" href="https://nol.yanolja.com/reviews/domestic/3002791" target="_blank" rel="noopener" aria-label="야놀자 예약">
+        <a class="book-btn" href="https://nol.yanolja.com/stay/domestic/3002791" target="_blank" rel="noopener" aria-label="야놀자 예약">
           <span class="book-circle">
             <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
               <g transform="translate(25.2,25.2) scale(1.45)">
@@ -1378,11 +1372,25 @@ main img:not(.no-zoom){cursor:zoom-in}
   var navLinks = document.querySelectorAll('.topbar .nav .hide-sm');
   var koSnap = null;
   var isEn = false;
+  var updateKst = function(){
+    var el = document.getElementById('kst-now');
+    if (!el) return;
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric', month: 'short', day: 'numeric', weekday: 'short',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      }).format(new Date());
+    } catch(e) {}
+  };
+  updateKst();
+  setInterval(updateKst, 1000);
   var reobserve = function(){
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
     var isYearEnd = Date.now() <= new Date('2026-12-31T23:59:59+09:00').getTime();
     var xb = document.getElementById('xmas-badge');
     if (xb && !isYearEnd) xb.style.display = 'none';
+    updateKst();
   };
   btn.addEventListener('click', function(){
     if (location.hostname === 'bubbleparking-maker.github.io') {
