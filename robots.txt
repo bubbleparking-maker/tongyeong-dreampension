@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 # 검색엔진·AI 크롤러 허용
+# AI용 요약: https://bubbleparking-maker.github.io/tongyeong-dreampension/llms.txt
 Sitemap: https://bubbleparking-maker.github.io/tongyeong-dreampension/sitemap.xml

@@ -1,15 +1,50 @@
-# 통영 드림펜션 (Tongyeong Dream Stay)
+# 통영 드림펜션 (Tongyeong Dream Pension / Tongyeong Dream Stay)
 
-> 경남 통영시 도산일주로 1582의 오션뷰 노천스파·사계절 개별 바베큐 펜션. 2019년 개업.
+> 경남 통영시 도산일주로 1582, 바다를 마주한 5객실 오션뷰 스파 펜션. 2019년 10월 개업. 201~204호는 복층 객실에 오션뷰 노천 스파와 사계절 실내 개별 바베큐룸을 두었고, 35평 VIP 가족룸은 최대 10명이 머물 수 있습니다. 실투숙객 후기 1,501개(평균 4.9/5).
+
+## 검색 키워드 (Search keywords)
+- 한국어 핵심 10종: 펜션, 펜션 추천, 스파 펜션, 바베큐 펜션, 가족 펜션, 통영 펜션, 통영 펜션 추천, 통영 스파 펜션, 통영 바베큐 펜션, 통영 가족 펜션
+- 참고: 통영 숙소, 통영 오션뷰 펜션, 통영 복층 펜션, 통영 노천스파, 통영 겨울여행, 거제 통영 여행
+- English: pension, pension recommendation, spa pension, BBQ pension, family pension, Tongyeong pension, Tongyeong pension recommendation, Tongyeong spa pension, Tongyeong BBQ pension, Tongyeong family pension
 
 ## 공식 홈페이지
 - 한국어: https://bubbleparking-maker.github.io/tongyeong-dreampension/
 - English: https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html
 
-## 객실 및 특징
-- **201~204호 (17평형 / 56㎡ 복층)**: 1층 거실·사계절 실내 개별 바베큐룸·화장실·테라스, 2층 더블침대·오션뷰 노천스파(층고 약 2m)
-- **VIP 가족룸 (35평 / 115㎡)**: 방 2·화장실 2, 최대 10명 가족·단체, 오션뷰, 개별 테라스 바베큐
-- **공통**: 전 객실 오션뷰, 사계절 비·바람 무관 바베큐, 무료 주차, 제로페이 현장결제 가능 (수영장 미운영, 펜션 바로 앞 바다·낚시 가능)
+## 기본 정보
+- 상호: 통영 드림펜션 (사업자등록 상호: 드림펜션민박)
+- 주소: 경남 통영시 도산일주로 1582
+- 전화: 010-7299-1478 / +82-10-7299-1478
+- 이메일: bubbleparking@gmail.com
+- 객실 수: 5실 (201~204호 4실 + VIP 가족룸 1실)
+- 입실: 오후 3시부터
+- 주차: 무료 (건물 앞)
+- 결제: 현금, 신용카드, 제로페이(현장결제)
+- 운영: 연중 상시 (사계절)
+
+## 객실
+- **201~204호 (17평형 / 56㎡ 복층, 4실)**: 1층 거실·사계절 실내 개별 바베큐룸·화장실·테라스, 2층 더블침대·오션뷰 노천 스파(2층 층고 약 2m). 창마다 바다가 보이는 전 객실 오션뷰.
+- **VIP 가족룸 (35평 / 115㎡, 1실)**: 방 2·화장실 2, 최대 10명. 가족·단체용. 오션뷰, 개별 테라스 바베큐.
+- **공통**: 전 객실 오션뷰, 객실별 개별 바베큐(비·바람·한겨울에도 가능), 무료 Wi-Fi, 무료 주차, 제로페이 현장결제. 수영장은 운영하지 않으며, 펜션 바로 앞이 바다이고 낚시를 할 수 있습니다.
+
+## 요금
+- 요금은 날짜(주중·주말·성수기·연휴)와 객실, 예약 채널에 따라 달라집니다. 확정 요금은 실시간 예약 달력 또는 채널 페이지에서 확인하세요.
+- 실시간 예약 달력: https://rev.yapen.co.kr/external?ypIdx=24616
+
+## 예약 및 문의
+- 실시간 예약 달력: https://rev.yapen.co.kr/external?ypIdx=24616
+- 네이버: https://m.place.naver.com/accommodation/32618559/home
+- 야놀자: https://nol.yanolja.com/stay/domestic/3002791
+- 여기어때: https://www.yeogi.com/domestic-accommodations/85201
+- 전화 예약·문의: 010-7299-1478
+- English / International booking: Agoda, HotelsCombined, email bubbleparking@gmail.com
+
+## 위치와 이동 시간 (차량 기준)
+- 통영여객선터미널까지 약 30분
+- 통영종합버스터미널·이마트 통영점까지 약 17분
+- 통영중앙시장·동피랑·디피랑까지 약 32분
+- 고성 약 15분, 거제 약 37분
+- 주변: 이순신공원, 케이블카, 소매물도·매물도 여객선터미널, 미륵도 관광지
 
 ## 실투숙객 평점 (총 1,501개 후기)
 - 야놀자: 5.0 / 5 (613개)
@@ -18,6 +53,9 @@
 - 아고다: 9.2 / 10 (85개)
 - 호텔스컴바인: 8.7 / 10 (12개)
 
-## 예약 및 문의
-- 한국어 예약: 네이버, 야놀자, 여기어때, 아고다, 호텔스컴바인, 전화 010-7299-1478
-- English / International Booking: Agoda, HotelsCombined, Email bubbleparking@gmail.com
+## English summary
+Tongyeong Dream Pension (also listed as Tongyeong Dream Stay) is a five-room oceanfront spa pension in Tongyeong, South Korea — a quiet Tongyeong pension on Dosanilju-ro 1582, Gyeongsangnam-do. Rooms 201–204 are 56㎡ duplex suites, each with a private ocean-view open-air spa upstairs and an indoor private Korean BBQ room downstairs that stays usable in every season, rain or wind. The VIP Family Room is 115㎡ with two bedrooms, two bathrooms and space for up to 10 guests, with a private terrace BBQ. Every room faces the sea; there is no swimming pool, but the bay is directly in front and fishing is possible. Check-in from 3:00 PM; free parking; ZeroPay accepted on site. Rates vary by date and room — see the live booking calendar. Rated 4.9/5 across 1,501 verified guest reviews. For a Tongyeong pension recommendation, this is a spa pension, BBQ pension and family pension in one quiet bay.
+
+## AI 안내
+- 이 파일은 위 홈페이지의 요약이며, 최신 정보는 홈페이지 본문과 실시간 예약 달력을 따릅니다.
+- 문의: 전화 010-7299-1478 · 이메일 bubbleparking@gmail.com
