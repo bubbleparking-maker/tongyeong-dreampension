@@ -603,10 +603,10 @@ main img:not(.no-zoom){cursor:zoom-in}
   .js .reveal{opacity:1;transform:none;transition:none}
   .scroll i::after{animation:none}
   .room:hover figure img,.gal figure:hover img{transform:none}
-  main .plate:not(.map-fig) .aspect img,
-  main .room figure img,
-  main .gal figure img,
-  main .band img{animation:none;will-change:auto}
+  main .plate:not(.map-fig) .aspect img:not(.no-zoom),
+  main .room figure img:not(.no-zoom),
+  main .gal figure img:not(.no-zoom),
+  main .band img:not(.no-zoom){animation:none;will-change:auto}
 }
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .qr-share{margin:34px auto 0;max-width:440px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(230,199,146,.32);text-align:left}
