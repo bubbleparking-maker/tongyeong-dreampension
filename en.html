@@ -15,7 +15,16 @@
 <meta name="description" content="A quiet Tongyeong pension by the sea — a spa pension in the fullest sense, with an ocean-view open-air spa in every suite 201–204. Private indoor BBQ rooms keep it a BBQ pension in every season, rain or wind, and the 115㎡ VIP Family Room hosts up to 10 guests, making it a family pension for three generations at once. A peaceful base for a Tongyeong winter trip or a Geoje Tongyeong journey, rated 4.9/5 by 1,501 guests.">
 <meta name="keywords" content="Tongyeong pension, Tongyeong pension recommendation, Tongyeong spa pension, Tongyeong BBQ pension, Tongyeong family pension, pension recommendation, spa pension, BBQ pension, family pension, pension, Tongyeong accommodation, Tongyeong ocean view pension, Tongyeong seaside pension, Tongyeong oceanfront pension, Tongyeong duplex pension, Tongyeong couple pension, Tongyeong private BBQ pension, Tongyeong outdoor spa, Tongyeong open-air spa, Tongyeong winter trip, Geoje Tongyeong trip, ocean view spa, BBQ room, Tongyeong hotel, Tongyeong boutique stay, Tongyeong vacation rental, Tongyeong family lodge, Tongyeong BBQ villa, Tongyeong private spa resort, South Korea coastal stay, Hallyeohaesang National Park stay, Tongyeong Dream, 펜션, 펜션 추천, 스파 펜션, 바베큐 펜션, 가족 펜션, 통영 펜션, 통영 펜션 추천, 통영 스파 펜션, 통영 바베큐 펜션, 통영 가족 펜션">
 <meta name="naver-site-verification" content="a520b977c9a3135c4fd10b4cf79f7ccd4469a443" />
-<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<meta name="application-name" content="Tongyeong Dream">
+<meta name="apple-mobile-web-app-title" content="Tongyeong Dream">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html">
 <link rel="alternate" hreflang="ko" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/">
 <link rel="alternate" hreflang="en" href="https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html">
@@ -1697,6 +1706,16 @@ main img:not(.no-zoom){cursor:zoom-in}
   }
   updateKst();
   setInterval(updateKst, 1000);
+})();
+</script>
+<script>
+// 홈 화면 바로가기(웹앱) 설치용 서비스워커. GitHub Pages(https)에서만 등록하고, 미니앱 안에서는 시도하지 않는다.
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' || location.hostname.indexOf('github.io') === -1) return;
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function(){});
+  });
 })();
 </script>
 </body>
