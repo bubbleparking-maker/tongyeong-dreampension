@@ -574,42 +574,27 @@ html[lang="en"] .book-circle,.book-grid.en-grid .book-circle{max-width:66px}
 .book-btn.primary{background:var(--gold);border-color:var(--gold);color:#14100A}
 .book-btn.primary span{color:rgba(20,16,10,.7)}
 .book-btn.primary:hover{background:#c7a06a;border-color:#c7a06a}
-/* 실시간 예약 — 달·별 로고 + 금빛 깜빡임 */
+/* 실시간 예약 — 달·별 로고 + 테두리 선만 담백하게 깜빡임 (발광·확대·글자 번짐 없음) */
 .book-btn.realtime .book-circle{
   background:#FFFFFF;border-color:rgba(201,164,106,.55);
-  animation:rtBlink 2.4s ease-in-out infinite;
+  animation:rtRing 2.8s ease-in-out infinite;
 }
 .book-btn.realtime .moon-logo{
   width:100%;height:100%;display:block;object-fit:contain;cursor:pointer;
-  animation:rtBreathe 2.4s ease-in-out infinite;
 }
 .book-btn.realtime .book-label{
   color:#FFF4DD;font-size:clamp(10px,2.5vw,13px);
-  animation:rtLabel 2.4s ease-in-out infinite;
 }
 .book-btn.realtime:hover{transform:translateY(-2px)}
-.book-btn.realtime:hover .book-circle{background:#FFFFFF;border-color:#FFE7B8}
-@keyframes rtBlink{
-  0%{transform:scale(1);border-color:rgba(201,164,106,.5);box-shadow:0 0 10px 2px rgba(230,199,146,.20)}
-  14%{transform:scale(1.07);border-color:#FFE7B8;box-shadow:0 0 0 5px rgba(230,199,146,.12),0 0 26px 10px rgba(255,214,130,.72)}
-  30%{transform:scale(1.02);border-color:rgba(201,164,106,.68);box-shadow:0 0 14px 4px rgba(230,199,146,.34)}
-  46%{transform:scale(1.06);border-color:#FFE7B8;box-shadow:0 0 0 4px rgba(230,199,146,.10),0 0 24px 9px rgba(255,214,130,.64)}
-  62%,100%{transform:scale(1);border-color:rgba(201,164,106,.5);box-shadow:0 0 10px 2px rgba(230,199,146,.20)}
-}
-@keyframes rtBreathe{
-  0%,62%,100%{filter:drop-shadow(0 0 4px rgba(160,130,205,.25)) brightness(1)}
-  14%{filter:drop-shadow(0 0 12px rgba(255,222,152,.80)) brightness(1.04)}
-  46%{filter:drop-shadow(0 0 10px rgba(255,222,152,.62)) brightness(1.03)}
-}
-@keyframes rtLabel{
-  0%,62%,100%{color:#FFF4DD;text-shadow:0 0 8px rgba(230,199,146,.45)}
-  14%{color:#FFFDF4;text-shadow:0 0 16px rgba(255,226,160,.95)}
-  46%{color:#FFFCF0;text-shadow:0 0 14px rgba(255,226,160,.80)}
+.book-btn.realtime:hover .book-circle{background:#FFFFFF;border-color:#FFE7B8;box-shadow:0 0 0 2px rgba(230,199,146,.45)}
+@keyframes rtRing{
+  0%,100%{border-color:rgba(201,164,106,.42);box-shadow:0 0 0 0 rgba(230,199,146,0)}
+  50%{border-color:rgba(255,231,184,.92);box-shadow:0 0 0 2px rgba(230,199,146,.30)}
 }
 @media (prefers-reduced-motion:reduce){
-  .book-btn.realtime .book-circle{animation:none;border-color:#E6C792;box-shadow:0 0 18px 6px rgba(230,199,146,.42)}
+  .book-btn.realtime .book-circle{animation:none;border-color:#E6C792;box-shadow:0 0 0 2px rgba(230,199,146,.28)}
   .book-btn.realtime .moon-logo{animation:none}
-  .book-btn.realtime .book-label{animation:none;color:#FFF4DD;text-shadow:0 0 10px rgba(230,199,146,.6)}
+  .book-btn.realtime .book-label{animation:none;color:#FFF4DD}
 }
 .tel-line{
   margin-top:clamp(28px,5vw,38px);padding-top:24px;border-top:1px solid rgba(246,241,232,.18);
