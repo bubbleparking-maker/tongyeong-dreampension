@@ -384,7 +384,7 @@ section[id]{scroll-margin-top:80px}
   border:1px solid var(--hair-soft);
 }
 .plate img{width:100%;object-fit:cover;cursor:zoom-in}
-.plate .aspect{position:relative;cursor:zoom-in}
+.plate .aspect{position:relative;cursor:zoom-in;overflow:hidden}
 .plate .aspect::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 44px rgba(15,23,42,.10);pointer-events:none}
 .zoom-pill{
   position:absolute;right:12px;bottom:12px;z-index:2;pointer-events:none;
@@ -480,6 +480,28 @@ section[id]{scroll-margin-top:80px}
   .gal .wide .ph{aspect-ratio:16/9}
   .gal figure:not(.wide) .ph{aspect-ratio:3/4}
 }
+
+/* ---------- gentle photo motion (Ken Burns) ---------- */
+@keyframes photoZoomIn{
+  0%{scale:1}
+  50%{scale:1.075}
+  100%{scale:1}
+}
+main .plate:not(.loc-photo) .aspect img,
+main .room figure img,
+main .gal figure img,
+main .band img{
+  transform-origin:center center;
+  animation:photoZoomIn 16s ease-in-out infinite;
+  will-change:transform;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+}
+main .band img{animation-duration:20s}
+main .room:nth-child(even) figure img{animation-delay:-6s}
+main .sig:nth-child(2) .aspect img{animation-delay:-4s}
+main .sig:nth-child(3) .aspect img{animation-delay:-9s}
+main .gal figure:nth-child(3n) img{animation-delay:-5s}
+main .gal figure:nth-child(3n+1) img{animation-delay:-9s}
 
 /* ---------- reviews ---------- */
 .reviews{background:var(--paper)}
@@ -706,6 +728,10 @@ main img:not(.no-zoom){cursor:zoom-in}
   .js .reveal{opacity:1;transform:none;transition:none}
   .scroll i::after{animation:none}
   .room:hover figure img,.gal figure:hover img{transform:none}
+  main .plate:not(.loc-photo) .aspect img,
+  main .room figure img,
+  main .gal figure img,
+  main .band img{animation:none;will-change:auto}
 }
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .qr-share{margin:34px auto 0;max-width:440px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(230,199,146,.32);text-align:left}
