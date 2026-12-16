@@ -1539,7 +1539,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     var mLen = main.getTotalLength();
     main.style.strokeDasharray = mLen;
     main.style.strokeDashoffset = mLen;
-    var CYCLE = 10000;
+    var CYCLE = 14000;
     var start = null;
     function ease(t){ return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
     function step(ts){
@@ -1549,7 +1549,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       svg.style.opacity = fade;
       var fp = Math.min(1, elapsed / 1800);
       feeders.forEach(function(p, i){ p.style.strokeDashoffset = fLens[i] * (1 - ease(fp)); });
-      var mp = elapsed < 1500 ? 0 : Math.min(1, (elapsed - 1500) / 4500);
+      var mp = elapsed < 1500 ? 0 : Math.min(1, (elapsed - 1500) / 7000);
       var me = ease(mp);
       main.style.strokeDashoffset = mLen * (1 - me);
       if (car) {
@@ -1566,10 +1566,10 @@ main img:not(.no-zoom){cursor:zoom-in}
         }
       }
       if (pill) pill.setAttribute('opacity', elapsed >= 3000 ? String(Math.min(1, (elapsed - 3000)/500)) : '0');
-      if (elapsed >= 6000) {
-        var ap = Math.min(1, (elapsed - 6000) / 1100);
+      if (elapsed >= 8500) {
+        var ap = Math.min(1, (elapsed - 8500) / 1300);
         if (ring) { ring.setAttribute('r', String(10 + ap * 24)); ring.setAttribute('opacity', String(1 - ap)); }
-        if (apill) apill.setAttribute('opacity', String(Math.min(1, (elapsed - 6000)/450)));
+        if (apill) apill.setAttribute('opacity', String(Math.min(1, (elapsed - 8500)/450)));
       } else {
         if (ring) ring.setAttribute('opacity', '0');
         if (apill) apill.setAttribute('opacity', '0');
