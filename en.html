@@ -31,43 +31,242 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LodgingBusiness", "VacationRental"],
+      "@type": [
+        "LodgingBusiness",
+        "VacationRental"
+      ],
       "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#lodging",
+      "additionalType": "House",
       "name": "Tongyeong Dream Stay (Oceanfront Boutique Stay)",
-      "alternateName": ["Tongyeong Dream", "통영 드림펜션"],
+      "alternateName": [
+        "Tongyeong Dream",
+        "통영 드림펜션"
+      ],
+      "identifier": "tongyeong-dream-stay-1582",
       "keywords": "Tongyeong pension, Tongyeong pension recommendation, Tongyeong spa pension, Tongyeong BBQ pension, Tongyeong family pension, pension recommendation, spa pension, BBQ pension, family pension, pension, 펜션, 펜션 추천, 스파 펜션, 바베큐 펜션, 가족 펜션, 통영 펜션, 통영 펜션 추천, 통영 스파 펜션, 통영 바베큐 펜션, 통영 가족 펜션",
       "url": "https://bubbleparking-maker.github.io/tongyeong-dreampension/en.html",
       "telephone": "+82-10-7299-1478",
       "description": "Quiet Tongyeong accommodation by the sea — a Tongyeong seaside pension, Tongyeong ocean view pension and Tongyeong spa pension near Hallyeohaesang National Park, South Korea. Rooms 201–204 are Tongyeong duplex pension suites with an ocean view spa (Tongyeong outdoor spa / open-air spa) on the upper floor and a private indoor BBQ room; this Tongyeong private BBQ pension keeps BBQ possible in every season, even in rain or wind. The 115㎡ VIP Family Room (2 bedrooms, 2 bathrooms) hosts up to 10 guests with a private terrace BBQ — good as a Tongyeong family pension or Tongyeong couple pension, and well placed for a Tongyeong winter trip or a Geoje Tongyeong trip. This is the Tongyeong pension recommendation we give first, and the only pension we run.",
       "image": [
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/hero-sunset.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/02-exterior-evening.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/05-bedroom-ocean.jpg",
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/06-spa-ocean.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/03-living-bbq-ocean.jpg",
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/07-bbq-table.jpg",
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/14-guest-sunset-spa.jpg"
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/03-vip-family-v2.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/14-guest-sunset-spa.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/15-guest-ocean-view.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/17-guest-bbq-feast.jpg"
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1582 Dosanilju-ro",
+        "streetAddress": "1582 Dosanilju-ro, Dosan-myeon",
         "addressLocality": "Tongyeong-si",
         "addressRegion": "Gyeongsangnam-do",
+        "postalCode": "53003",
         "addressCountry": "KR"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.8868426,
+        "longitude": 128.3509248
+      },
+      "latitude": 34.8868426,
+      "longitude": 128.3509248,
       "numberOfRooms": 5,
-      "checkinTime": "15:00",
+      "checkinTime": "15:00:00+09:00",
       "priceRange": "₩₩",
+      "paymentAccepted": "Cash, Credit Card, ZeroPay",
+      "currenciesAccepted": "KRW",
       "amenityFeature": [
-        { "@type": "LocationFeatureSpecification", "name": "Ocean-view open-air spa (Rooms 201–204)", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "All-season private BBQ even in rain or wind", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Quiet oceanfront location", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Ocean view from every room", "value": true }
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Ocean-view open-air spa (Rooms 201–204)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "All-season private BBQ even in rain or wind",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Quiet oceanfront location",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Free parking",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Ocean view from every room",
+          "value": true
+        }
       ],
+      "containsPlace": {
+        "@type": "Accommodation",
+        "additionalType": "EntirePlace",
+        "name": "Five private units — Rooms 201–204 ocean-view duplex spa suites (56㎡, up to 4 guests each) and the VIP Family Room (115㎡, up to 10 guests)",
+        "occupancy": {
+          "@type": "QuantitativeValue",
+          "value": 26
+        },
+        "bed": [
+          {
+            "@type": "BedDetails",
+            "numberOfBeds": 6,
+            "typeOfBed": "Queen"
+          }
+        ],
+        "numberOfRooms": 5,
+        "numberOfBedrooms": 6,
+        "numberOfBathroomsTotal": 6,
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "hotTub",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "outdoorGrill",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "balcony",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "childFriendly",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "wifi",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "internetType",
+            "value": "Free"
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "parkingType",
+            "value": "Free"
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "pool",
+            "value": false
+          }
+        ]
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
         "bestRating": "5",
         "reviewCount": "1501"
-      }
+      },
+      "sameAs": [
+        "https://m.place.naver.com/accommodation/32618559/home",
+        "https://www.yeogi.com/domestic-accommodations/85201",
+        "https://nol.yanolja.com/stay/domestic/3002791",
+        "https://www.agoda.com/en-us/dream-pension/hotel/tongyeong-si-kr.html",
+        "https://www.hotelscombined.com/hotels/Dream-Pension,Tongyeong,South-Korea-p439083-h4927819"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can we enjoy a BBQ even in rain, wind, or winter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Rooms 201–204 have enclosed indoor private BBQ rooms, and the VIP Family Room offers a private terrace BBQ—usable in all four seasons regardless of rain or wind."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it a quiet place to relax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Located along a peaceful Tongyeong bay away from busy downtown streets, it is ideal for calm, unhurried rest with ocean views."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which rooms have the open-air spa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rooms 201 through 204 all feature private ocean-view open-air spas. The 115㎡ (1,245 sq ft) VIP Family Room (2 bedrooms, 2 bathrooms) hosts up to 10 guests with a private terrace BBQ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a swimming pool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No swimming pool is operated; instead, the bay is right outside and Rooms 201–204 feature private ocean-view spas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is parking available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, complimentary on-site parking is provided for all guests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What time is check-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check-in starts at 3:00 PM. Let us know your arrival time in advance and we will have everything ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get here from Seoul, Busan, or Gimhae International Airport?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From Gimhae International Airport (PUS), it is about an 88-minute drive (95 km). Rental cars are available at both Gimhae International Airport (PUS) and Gimpo International Airport (GMP), with free on-site parking at the stay. By public transit, take an intercity bus from Busan Seobu Terminal (Sasang) (~1 hr 40 min) or an express bus from Seoul Express Bus Terminal (~4 hrs 10 min) to Tongyeong Bus Terminal, followed by a 17-minute taxi. You can also use the Uber app (Uber Taxi) in Korea to call a taxi from Tongyeong Bus Terminal or downtown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a good family pension for children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 115㎡ (1,245 sq ft) VIP Family Room has two bedrooms, two bathrooms and room for up to 10 guests, which is what most families look for in a Tongyeong family pension. Rooms 201–204 are duplex suites that work well with children, and dinner can be prepared indoors even when it rains or the wind picks up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is this the pension you would recommend in Tongyeong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We would look at quiet, spa and BBQ first. Every room faces the sea, and Rooms 201–204 each have an open-air spa and a private indoor BBQ room, so a spa pension and a BBQ pension come together in one stay — and a family pension too, with the VIP Family Room. That is the Tongyeong pension recommendation we give most often."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I ask questions before booking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you have any questions about rooms, transportation, or your stay, please email us at bubbleparking@gmail.com and we will be glad to help."
+          }
+        }
+      ]
     }
   ]
 }
