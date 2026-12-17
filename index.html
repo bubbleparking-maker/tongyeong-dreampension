@@ -8,6 +8,8 @@
    ② '한글 보기'로 들어온 경우(?lang=ko 또는 sessionStorage 플래그)는 제외 */
 (function(){
   try{
+    /* http(s) 웹에서 열렸을 때만 이동 — 앱 안 미니앱 화면·파일로 열면 이동하지 않음 */
+    if (!/^https?:$/.test(location.protocol)) return;
     var ua = navigator.userAgent || '';
     if (/googlebot|google-inspectiontool|bingbot|bingpreview|adidxbot|yeti|naver|daumoa|daum|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic|perplexitybot|bytespider|kakaotalk-scrap|facebookexternalhit|twitterbot|slackbot|telegrambot|discordbot|linkedinbot|embedly|crawler|spider/i.test(ua)) return;
     var q = location.search || '';
@@ -22,6 +24,8 @@
     var isKoLang = /^ko/i.test(lang);
     var isKrTz = tz === 'Asia/Seoul' || tz === 'Asia/Pyongyang';
     if (!isKoLang && !isKrTz) {
+      /* 이동은 한 번만 — en.html 이 없는 곳에서 되돌아올 때 반복되지 않게 */
+      try{ if (sessionStorage.getItem('lang_moved') === '1') return; sessionStorage.setItem('lang_moved','1'); }catch(e){}
       var dir = location.pathname.replace(/[^\/]*$/, '');
       location.replace(dir + 'en.html' + q + (location.hash || ''));
     }
