@@ -40,48 +40,153 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LodgingBusiness",
+      "@type": [
+        "LodgingBusiness",
+        "VacationRental"
+      ],
       "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#lodging",
+      "additionalType": "House",
       "identifier": "tongyeong-dream-stay-1582",
       "name": "통영 드림펜션",
-      "alternateName": ["Tongyeong Dream Pension", "Tongyeong Dream Stay"],
+      "alternateName": [
+        "Tongyeong Dream Pension",
+        "Tongyeong Dream Stay",
+        "통영 드림펜션 민박"
+      ],
       "keywords": "펜션, 펜션 추천, 스파 펜션, 바베큐 펜션, 가족 펜션, 통영 펜션, 통영 펜션 추천, 통영 스파 펜션, 통영 바베큐 펜션, 통영 가족 펜션, 통영 오션뷰 펜션, 통영 복층 펜션, 통영 숙소, 통영 겨울여행, 거제 통영 여행",
       "url": "https://bubbleparking-maker.github.io/tongyeong-dreampension/",
       "telephone": "+82-10-7299-1478",
       "description": "통영 펜션 추천을 찾으실 때 손꼽히는, 고요하고 한적한 통영 바다 앞에 자리한 통영 오션뷰 펜션·통영 스파 펜션입니다. 201~204호는 오션뷰가 창마다 걸리는 통영 복층 펜션 객실로, 2층에 오션뷰 스파(통영 노천스파)를 두고 1층에 사계절 내내 비나 바람이 불어도 편안한 별도의 실내 개별 바베큐룸(바베큐룸)을 갖추었습니다. 35평형 VIP 가족룸(방 2·화장실 2)은 최대 10명이 넉넉히 머물 수 있어 통영 가족·단체 바베큐와 통영 커플 펜션 여행 모두에 알맞고, 개별 테라스 바베큐를 즐길 수 있습니다. 통영 겨울여행과 거제 통영 여행에 좋은 통영 바다앞 펜션·통영 바베큐 펜션으로, 가족 펜션과 커플 펜션 모두에 알맞습니다. 조용한 통영 숙소를 찾으실 때 권하는 통영 가족 펜션입니다.",
       "image": [
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/hero-sunset.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/02-exterior-evening.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/05-bedroom-ocean.jpg",
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/06-spa-ocean.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/03-living-bbq-ocean.jpg",
         "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/07-bbq-table.jpg",
-        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/14-guest-sunset-spa.jpg"
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/03-vip-family-v2.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/14-guest-sunset-spa.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/15-guest-ocean-view.jpg",
+        "https://bubbleparking-maker.github.io/tongyeong-dreampension/images/17-guest-bbq-feast.jpg"
       ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "도산일주로 1582",
         "addressLocality": "통영시",
         "addressRegion": "경상남도",
-        "addressCountry": "KR",
-        "postalCode": "53003"
+        "postalCode": "53003",
+        "addressCountry": "KR"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": 34.8868426, "longitude": 128.3509248 },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.8868426,
+        "longitude": 128.3509248
+      },
       "latitude": 34.8868426,
       "longitude": 128.3509248,
       "numberOfRooms": 5,
-      "checkinTime": "15:00",
+      "checkinTime": "15:00:00+09:00",
       "priceRange": "₩₩",
       "paymentAccepted": "현금, 신용카드, 제로페이",
       "currenciesAccepted": "KRW",
       "amenityFeature": [
-        { "@type": "LocationFeatureSpecification", "name": "오션뷰 노천 스파 (201~204호)", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "사계절 비바람에도 가능한 개별 바베큐", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "고요하고 한적한 바다 앞 휴식", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "무료 주차", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "전 객실 오션뷰", "value": true }
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "오션뷰 노천 스파 (201~204호)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "사계절 비바람에도 가능한 개별 바베큐",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "고요하고 한적한 바다 앞 휴식",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "무료 주차",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "전 객실 오션뷰",
+          "value": true
+        }
       ],
+      "containsPlace": {
+        "@type": "Accommodation",
+        "additionalType": "EntirePlace",
+        "name": "다섯 개의 독립 객실 — 201~204호 오션뷰 복층 스파룸(17평·56㎡, 각 최대 4명)과 VIP 가족룸(35평·115㎡, 방 2·화장실 2, 최대 10명)",
+        "occupancy": {
+          "@type": "QuantitativeValue",
+          "value": 26
+        },
+        "bed": [
+          {
+            "@type": "BedDetails",
+            "numberOfBeds": 6,
+            "typeOfBed": "Queen"
+          }
+        ],
+        "numberOfRooms": 5,
+        "numberOfBedrooms": 6,
+        "numberOfBathroomsTotal": 6,
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "hotTub",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "outdoorGrill",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "balcony",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "beachAccess",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "childFriendly",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "wifi",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "internetType",
+            "value": "Free"
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "parkingType",
+            "value": "Free"
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "pool",
+            "value": false
+          }
+        ]
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
         "bestRating": "5",
+        "ratingCount": "1501",
         "reviewCount": "1501"
       },
       "sameAs": [
@@ -94,6 +199,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://bubbleparking-maker.github.io/tongyeong-dreampension/#faq",
+      "inLanguage": "ko",
       "mainEntity": [
         {
           "@type": "Question",
