@@ -1503,7 +1503,8 @@ main img:not(.no-zoom){cursor:zoom-in}
       if (typeof window.gtag !== 'function') return;
       var href = a.getAttribute('href') || '';
       var ch = null;
-      if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
+      if (href.indexOf('google.com/maps') !== -1) ch = 'google_maps';
+      else if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
       else if (href.indexOf('yanolja.com') !== -1) ch = 'yanolja';
       else if (href.indexOf('yeogi.com') !== -1) ch = 'yeogi';
       else if (href.indexOf('trip.com') !== -1) ch = 'trip';

@@ -1123,7 +1123,7 @@ main img:not(.no-zoom){cursor:zoom-in}
             <li><b>Check-in</b><em>From 3:00 PM</em></li>
           </ul>
           <div class="map-links">
-            <a class="map-link" href="https://m.place.naver.com/accommodation/32618559/home" target="_blank" rel="noopener">Open in Naver Map</a>
+            <a class="map-link" href="https://www.google.com/maps?hl=en&amp;cid=5059601528472429501" target="_blank" rel="noopener">Open in Google Maps</a>
             <a class="map-link" href="https://app.foursquare.com/v/%ED%86%B5%EC%98%81-%EB%93%9C%EB%A6%BC%ED%8E%9C%EC%85%98/6b24b8bc0ba92655a0eec9b3" target="_blank" rel="noopener">View on Foursquare</a>
           </div>
 
@@ -1348,7 +1348,8 @@ main img:not(.no-zoom){cursor:zoom-in}
       if (typeof window.gtag !== 'function') return;
       var href = a.getAttribute('href') || '';
       var ch = null;
-      if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
+      if (href.indexOf('google.com/maps') !== -1) ch = 'google_maps';
+      else if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
       else if (href.indexOf('foursquare.com') !== -1) ch = 'foursquare';
       else if (href.indexOf('yanolja.com') !== -1) ch = 'yanolja';
       else if (href.indexOf('yeogi.com') !== -1) ch = 'yeogi';
