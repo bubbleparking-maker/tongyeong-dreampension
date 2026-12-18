@@ -136,7 +136,7 @@
       "numberOfRooms": 5,
       "checkinTime": "15:00:00+09:00",
       "priceRange": "₩₩",
-      "paymentAccepted": "현금, 신용카드, 제로페이",
+      "paymentAccepted": "현금, 신용카드",
       "currenciesAccepted": "KRW",
       "amenityFeature": [
         {
@@ -260,14 +260,6 @@
         },
         {
           "@type": "Question",
-          "name": "제로페이 현장결제도 가능한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네, 현장에서 제로페이(ZeroPay)로도 편리하게 결제하실 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "통영 가족·단체 바베큐 펜션 추천으로 알맞은 객실이 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -319,7 +311,7 @@
           "name": "예약은 어디서 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "홈페이지의 실시간 예약 달력에서 바로 예약하시거나, 네이버·야놀자·여기어때에서 예약하실 수 있습니다. 전화 010-7299-1478로 문의하셔도 되고, 현장에서는 제로페이 결제도 가능합니다."
+            "text": "홈페이지의 실시간 예약 달력에서 바로 예약하시거나, 네이버·야놀자·여기어때에서 예약하실 수 있습니다. 전화 010-7299-1478로 문의하셔도 됩니다."
           }
         },
         {
@@ -832,14 +824,13 @@ html[lang="en"] .score .src{letter-spacing:.02em}
 .booking h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,6.2vw,40px);line-height:1.42;letter-spacing:-.03em;margin-top:16px}
 .booking .lead{color:rgba(246,241,232,.7);font-size:14.5px;line-height:1.95;margin-top:16px;max-width:520px}
 .booking .eyebrow{color:var(--gold-soft)}
-/* 예약 버튼 — 윗줄 4개 · 아랫줄 3개(가운데 정렬). 모바일 390px에서도 윗줄 4개가 한 줄에 들어오도록
-   8칸 그리드를 반씩(span 2) 나눠 쓰고, 아랫줄은 2칸부터 시작해 가운데로 모은다 */
-.book-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(18px,4vw,30px) 12px;margin-top:clamp(26px,4.6vw,40px);margin-inline:auto;width:100%;max-width:560px;align-items:start}
-/* 좁은 화면에서는 원을 키우기 위해 그리드만 살짝 좌우로 넓힌다(모바일 390px 기준 원 81px) */
+/* 예약 버튼 — 윗줄 3개 · 아랫줄 3개(균형 정렬). 모바일 390px에서도 한 줄에 3개가 들어오도록
+   6칸 그리드를 반씩(span 2) 나눠 쓴다 */
+.book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,4vw,30px) 12px;margin-top:clamp(26px,4.6vw,40px);margin-inline:auto;width:100%;max-width:560px;align-items:start}
+/* 좁은 화면에서는 원을 키우기 위해 그리드만 살짝 좌우로 넓힌다(모바일 390px 기준 원 약 112px) */
 @media (max-width:560px){ .book-grid{width:calc(100% + var(--pad) * .6);margin-inline:calc(var(--pad) * -.3)} }
 .book-grid>*{grid-column:span 2;min-width:0}
-.book-grid>*:nth-child(5){grid-column:2/span 2}
-/* 붉은 계열(여기어때)은 윗줄 맨 끝, 파란 계열(야놀자·트립닷컴)은 붙지 않게 한 칸 띄워 배치 */
+/* 붉은 계열(여기어때)은 아랫줄 맨 끝, 파란 계열(야놀자·트립닷컴)은 붙지 않게 배치 */
 /* 영문판 — 5개는 3+2, 둘째 줄은 가운데 정렬 */
 html[lang="en"] .book-grid,.book-grid.en-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,4.6vw,28px) clamp(10px,3vw,20px);max-width:440px;margin-inline:auto}
 html[lang="en"] .book-grid>*,.book-grid.en-grid>*{grid-column:span 2;min-width:0}
@@ -982,48 +973,6 @@ main img:not(.no-zoom){cursor:zoom-in}
   text-align:center;font-size:11.5px;color:rgba(246,241,232,.55);
   padding:8px 16px calc(12px + env(safe-area-inset-bottom));
 }
-
-/* ---------- 제로페이 QR 결제 팝업 ---------- */
-.zp{
-  position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;
-  padding:20px;background:rgba(9,13,22,.86);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-}
-.zp.open{display:flex;animation:zpFade .22s ease both}
-@keyframes zpFade{from{opacity:0}to{opacity:1}}
-.zp-panel{
-  position:relative;width:100%;max-width:400px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);
-  overflow:auto;border-radius:24px;background:#FAF6EE;color:#1A2333;
-  padding:26px 22px 20px;text-align:center;
-  box-shadow:0 30px 70px rgba(0,0,0,.5);animation:zpPop .28s cubic-bezier(.2,.8,.3,1) both;
-}
-@keyframes zpPop{from{transform:translateY(12px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-.zp-tag{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.32em;color:#8C6E45;margin:0 0 8px}
-.zp-title{font-family:Hahmlet,serif;font-weight:600;font-size:clamp(19px,5.2vw,22px);line-height:1.42;letter-spacing:-.02em;margin:0}
-.zp-desc{font-size:13px;line-height:1.75;color:#5A6270;margin:8px 0 0}
-.zp-qr{
-  margin:16px auto 0;width:min(100%,312px);aspect-ratio:1/1;
-  border-radius:16px;background:#fff;padding:8px;box-shadow:0 10px 26px rgba(20,16,10,.16);
-}
-.zp-qr img{width:100%;height:100%;display:block;border-radius:10px;object-fit:contain}
-.zp-note{font-size:11.5px;color:#7A8290;margin:12px 0 0;letter-spacing:-.01em}
-.zp-done{
-  margin-top:16px;width:100%;height:46px;border-radius:12px;border:1px solid #14100A;background:#14100A;
-  color:#F6F1E8;font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
-}
-.zp-done:hover{background:#2A2216;border-color:#2A2216}
-.zp-close{
-  position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;
-  border:0;background:rgba(20,16,10,.06);color:#4A5260;font-size:14px;line-height:1;
-  font-family:inherit;cursor:pointer;
-}
-.zp-close:hover{background:rgba(20,16,10,.12)}
-body.zp-lock{overflow:hidden}
-@media (prefers-reduced-motion:reduce){ .zp.open,.zp-panel{animation:none} }
-
-/* 제로페이 버튼 — 결제 QR을 여는 버튼이라 테두리를 은은한 금색으로 */
-.book-btn.zeropay .book-circle{border-color:rgba(230,199,146,.62);background:rgba(255,255,255,.07)}
-.book-btn.zeropay:hover .book-circle{border-color:#E6C792}
 
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -1362,11 +1311,7 @@ body.zp-lock{overflow:hidden}
         </details>
         <details class="faq-item">
           <summary>예약은 어디서 하나요?</summary>
-          <p>홈페이지의 실시간 예약 달력에서 바로 예약하시거나, 네이버·야놀자·여기어때·트립닷컴에서 예약하실 수 있습니다. 전화 010-7299-1478로 문의하셔도 되고, 현장에서는 제로페이 결제도 가능합니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>제로페이 현장결제도 가능한가요?</summary>
-          <p>네, 현장에서 제로페이(ZeroPay)로도 편리하게 결제하실 수 있습니다.</p>
+          <p>홈페이지의 실시간 예약 달력에서 바로 예약하시거나, 네이버·야놀자·여기어때·트립닷컴에서 예약하실 수 있습니다. 전화 010-7299-1478로 문의하셔도 됩니다.</p>
         </details>
         <details class="faq-item">
           <summary>통영 숙소 중에 조용하고 한적한 곳을 찾는데, 어떤가요?</summary>
@@ -1406,7 +1351,7 @@ body.zp-lock{overflow:hidden}
       <div class="reveal">
         <p class="eyebrow">08 — Reserve</p>
         <h2>머무실 날을<br>정하셨다면</h2>
-        <p class="lead">실시간 예약 달력이나 네이버·야놀자·여기어때·트립닷컴에서 예약하시거나, 전화로 문의하세요. 입실은 오후 3시부터이며 제로페이 현장결제도 가능합니다.</p>
+        <p class="lead">실시간 예약 달력이나 네이버·야놀자·여기어때·트립닷컴에서 예약하시거나, 전화로 문의하세요. 입실은 오후 3시부터입니다.</p>
       </div>
 
       <div class="book-grid reveal d1">
@@ -1453,33 +1398,6 @@ body.zp-lock{overflow:hidden}
             </svg>
           </span>
           <span class="book-label">여기어때</span>
-        </a>
-        <a class="book-btn zeropay" href="#zeropay" data-zeropay aria-haspopup="dialog" aria-controls="zeropay" aria-label="제로페이 QR 결제 화면 열기">
-          <span class="book-circle">
-            <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-              <g transform="translate(22.2,22.2) scale(1.45)">
-                <rect width="52" height="52" rx="12" fill="#12339B"/>
-                <g transform="translate(4.9,4.9) scale(2.011)" fill="#fff">
-                  <rect width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#12339B"/><rect x="2" y="2" width="3" height="3" fill="#fff"/>
-                  <rect x="14" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#12339B"/><rect x="16" y="2" width="3" height="3" fill="#fff"/>
-                  <rect y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#12339B"/><rect x="2" y="16" width="3" height="3" fill="#fff"/>
-                  <rect x="16" y="16" width="5" height="5"/><rect x="17" y="17" width="3" height="3" fill="#12339B"/><rect x="18" y="18" width="1" height="1" fill="#fff"/>
-                  <rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/>
-                  <rect x="6" y="8" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/>
-                  <rect x="8" y="0" width="2" height="2"/><rect x="11" y="1" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/>
-                  <rect x="8" y="8" width="2" height="2"/><rect x="11" y="9" width="2" height="2"/><rect x="9" y="11" width="1" height="1"/>
-                  <rect x="12" y="12" width="2" height="2"/><rect x="8" y="13" width="1" height="1"/>
-                  <rect x="0" y="8" width="2" height="2"/><rect x="2" y="11" width="2" height="2"/><rect x="0" y="12" width="1" height="1"/>
-                  <rect x="14" y="8" width="2" height="2"/><rect x="17" y="9" width="2" height="2"/><rect x="15" y="11" width="1" height="1"/>
-                  <rect x="18" y="12" width="2" height="2"/><rect x="14" y="13" width="1" height="1"/>
-                  <rect x="8" y="15" width="2" height="2"/><rect x="11" y="16" width="2" height="2"/><rect x="9" y="18" width="2" height="2"/>
-                  <rect x="13" y="18" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="14" y="19" width="2" height="2"/>
-                  <rect x="19" y="19" width="2" height="2"/>
-                </g>
-              </g>
-            </svg>
-          </span>
-          <span class="book-label">제로페이</span>
         </a>
         <a class="book-btn realtime" href="https://rev.yapen.co.kr/external?ypIdx=24616" target="_blank" rel="noopener" aria-label="실시간 예약 달력 열기">
           <span class="book-circle">
@@ -1554,21 +1472,6 @@ body.zp-lock{overflow:hidden}
   <p class="lb-hint">두 손가락으로 확대하거나 + / − 버튼, 사진 두 번 누르기로 크게 볼 수 있습니다</p>
 </div>
 
-<!-- 제로페이 QR 결제 -->
-<div class="zp" id="zeropay" role="dialog" aria-modal="true" aria-labelledby="zp-title" aria-hidden="true">
-  <div class="zp-panel" role="document">
-    <button type="button" class="zp-close" id="zp-x" aria-label="닫기">✕</button>
-    <p class="zp-tag">ZERO PAY</p>
-    <h3 class="zp-title" id="zp-title">제로페이로 결제하세요</h3>
-    <p class="zp-desc">카메라나 제로페이 앱으로 아래 QR을 비추면<br>결제 화면이 바로 열립니다.</p>
-    <div class="zp-qr">
-      <img src="images/zeropay-qr.jpg" alt="통영 드림펜션 제로페이 결제 QR코드" width="1000" height="1000">
-    </div>
-    <p class="zp-note">현장 결제 전용 · 금액은 프런트에서 확인해 주세요</p>
-    <button type="button" class="zp-done" id="zp-done">닫기</button>
-  </div>
-</div>
-
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -1608,44 +1511,6 @@ body.zp-lock{overflow:hidden}
       }
     });
   });
-
-  /* 제로페이 QR 결제 팜업 */
-  var zp = document.getElementById('zeropay');
-  var zpX = document.getElementById('zp-x');
-  var zpDone = document.getElementById('zp-done');
-  var zpLast = null;
-  var zpOpen = function(trigger){
-    if (!zp) return;
-    zpLast = trigger || null;
-    zp.classList.add('open');
-    zp.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('zp-lock');
-    if (zpX) zpX.focus();
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'click_booking', { channel: 'zeropay', link_url: 'zeropay-qr' });
-    }
-  };
-  var zpClose = function(){
-    if (!zp) return;
-    zp.classList.remove('open');
-    zp.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('zp-lock');
-    if (zpLast && zpLast.focus) zpLast.focus();
-  };
-  document.querySelectorAll('[data-zeropay]').forEach(function(el){
-    el.addEventListener('click', function(e){
-      e.preventDefault();
-      zpOpen(el);
-    });
-  });
-  if (zp) {
-    zp.addEventListener('click', function(e){ if (e.target === zp) zpClose(); });
-    if (zpX) zpX.addEventListener('click', zpClose);
-    if (zpDone) zpDone.addEventListener('click', zpClose);
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && zp.classList.contains('open')) { e.preventDefault(); zpClose(); }
-    });
-  }
 
   var isYearEnd = Date.now() <= new Date('2026-12-31T23:59:59+09:00').getTime();
   var xmasBadge = document.getElementById('xmas-badge');
