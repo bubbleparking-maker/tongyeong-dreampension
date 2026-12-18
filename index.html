@@ -32,6 +32,26 @@
   }catch(e){}
 })();
 </script>
+<script>
+/* 새 창(target="_blank")이 막히는 곳 대응 — 2026-12-18
+   피클 미니앱(안드로이드 WebView) 안에서는 target="_blank" 링크를 눌러도 새 창이 열리지 않아
+   예약 버튼이 먹통이 된다. 공개 홈페이지(bubbleparking-maker.github.io)에서만 새 탭을 유지하고,
+   그 밖(미니앱·미리보기·파일로 열기)에서는 평범한 <a href> 로 바꿔 같은 창에서 이동하게 한다.
+   English 로 바꿀 때 본문을 통째로 갈아 끼우므로, DOM 변화를 지켜보며 다시 한 번 적용한다. */
+(function(){
+  try{
+    if (/(^|\.)bubbleparking-maker\.github\.io$/.test(location.hostname)) return;
+    var strip = function(){
+      var els = document.querySelectorAll('a[target]'), i;
+      for (i = 0; i < els.length; i++) els[i].removeAttribute('target');
+    };
+    strip();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', strip);
+    window.addEventListener('load', strip);
+    if (window.MutationObserver) new MutationObserver(strip).observe(document.documentElement, {childList: true, subtree: true});
+  }catch(e){}
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYTNEF69WC"></script>
 <script>
