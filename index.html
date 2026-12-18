@@ -1903,9 +1903,72 @@ body.zp-lock{overflow:hidden}
     if (xb && !isYearEnd) xb.style.display = 'none';
     updateKst();
   };
+  /* 언어 전환 — 앱용 사본(app.html)에는 영어 본문이 파일 안(#en-preload)에 글자 그대로 들어 있다.
+     그때는 노드를 '옮겨' 끼운다. 스크립트로 링크를 새로 만드는 것이 아니라 파일에 적힌
+     <a href> 가 그대로 화면에 오게 하기 위해서다(피클 미니앱은 파일에 적힌 링크만 바깥으로 연다).
+     그런 사본이 없으면 예전처럼 en-content.js 문자열로 갈아 끼운다. */
+  var KEYS = ['main', 'foot', 'bar'];
+  var enSet = null;              /* 영어 본문 노드 */
+  var koSet = (function(){
+    var m = document.getElementById('top'), f = document.querySelector('footer'), b = document.querySelector('nav.bookbar');
+    return (m && f && b) ? { main: m, foot: f, bar: b } : null;
+  })();
+  var preloadSet = function(){
+    if (enSet) return enSet;
+    var pre = document.getElementById('en-preload');
+    if (!pre) return null;
+    var m = pre.querySelector('main'), f = pre.querySelector('footer'), b = pre.querySelector('nav.bookbar');
+    if (!m || !f || !b) return null;
+    enSet = { main: m, foot: f, bar: b };
+    return enSet;
+  };
+  /* 두 묶음의 자리를 그 자리에서 주석으로 표시해 두고 서로 맞바꾼다 */
+  var swapSets = function(a, b){
+    var marks = {};
+    KEYS.forEach(function(k){
+      marks['a' + k] = document.createComment('a'); a[k].parentNode.insertBefore(marks['a' + k], a[k]); a[k].parentNode.removeChild(a[k]);
+      marks['b' + k] = document.createComment('b'); b[k].parentNode.insertBefore(marks['b' + k], b[k]); b[k].parentNode.removeChild(b[k]);
+    });
+    KEYS.forEach(function(k){
+      var ma = marks['a' + k], mb = marks['b' + k];
+      if (mb && mb.parentNode) { mb.parentNode.insertBefore(a[k], mb); mb.parentNode.removeChild(mb); }
+      if (ma && ma.parentNode) { ma.parentNode.insertBefore(b[k], ma); ma.parentNode.removeChild(ma); }
+    });
+  };
+  var koNav = Array.prototype.map.call(navLinks, function(a){ return a.textContent; });
+  var KO_TEXTS = {
+    brand: brandEl ? brandEl.textContent : '통영 드림펜션',
+    book: bookEl ? bookEl.textContent : '예약',
+    lang: 'English',
+    nav: koNav
+  };
+  var EN_TEXTS = {
+    brand: (window.__EN_PAGE__ && window.__EN_PAGE__.brand) || 'Tongyeong Dream',
+    book: (window.__EN_PAGE__ && window.__EN_PAGE__.bookLabel) || 'Book',
+    lang: (window.__EN_PAGE__ && window.__EN_PAGE__.langLabel) || '한글',
+    nav: ['Rooms', 'Reviews', 'Location']
+  };
+  var applyTexts = function(t, lang){
+    if (brandEl) brandEl.textContent = t.brand;
+    if (bookEl) bookEl.textContent = t.book;
+    t.nav.forEach(function(x, i){ if (navLinks[i]) navLinks[i].textContent = x; });
+    btn.textContent = t.lang;
+    document.documentElement.lang = lang;
+  };
   btn.addEventListener('click', function(){
     if (location.hostname === 'bubbleparking-maker.github.io') {
       location.href = 'en.html';
+      return;
+    }
+    var pre = preloadSet();
+    if (pre && koSet) {
+      swapSets(isEn ? pre : koSet, isEn ? koSet : pre);
+      isEn = !isEn;
+      applyTexts(isEn ? EN_TEXTS : KO_TEXTS, isEn ? 'en' : 'ko');
+      window.scrollTo(0, 0);
+      reobserve();
+      if (window.__initRouteAnim) window.__initRouteAnim();
+      if (window.__initFlightAnim) window.__initFlightAnim();
       return;
     }
     if (!window.__EN_PAGE__) return;
