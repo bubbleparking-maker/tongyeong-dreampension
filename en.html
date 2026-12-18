@@ -445,8 +445,8 @@ section[id]{scroll-margin-top:80px}
   padding-top:12px;padding-bottom:0;border-top:1px solid rgba(255,255,255,.28);
 }
 .hero-marks{
-  display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;
-  gap:clamp(14px,4vw,28px);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;
+  column-gap:clamp(12px,4vw,28px);row-gap:4px;
   font-size:clamp(12px,3vw,15px);font-weight:600;letter-spacing:.01em;
   color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,.9);white-space:nowrap;
 }
@@ -615,12 +615,23 @@ main .gal figure:nth-child(3n+1) img{animation-delay:-9s}
 /* ---------- reviews ---------- */
 .reviews{background:var(--paper)}
 .score-row{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair-soft);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair-soft);
   border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
   margin-top:clamp(30px,6vw,44px);
 }
-.score{background:var(--paper);padding:22px 8px;text-align:center}
-.score .src{font-size:13.5px;font-weight:700;letter-spacing:.04em;color:var(--text)}
+.score{background:var(--paper);padding:22px 8px;text-align:center;min-width:0}
+.score .src{font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--text)}
+.score .cnt{margin-top:4px;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+@media (max-width:520px){
+  .score{padding:18px 5px}
+  .score .src{font-size:11.5px;letter-spacing:0}
+  .score .cnt{font-size:10.5px}
+}
+@media (max-width:380px){
+  .score{padding:16px 4px}
+  .score .src{font-size:10.5px}
+  .score .cnt{font-size:9.5px}
+}
 .score .val{
   font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(28px,6.8vw,36px);line-height:1.2;
   margin-top:6px;letter-spacing:.01em;color:var(--text);
@@ -868,6 +879,7 @@ main img:not(.no-zoom){cursor:zoom-in}
     </div>
     <div class="hero-foot">
       <div class="hero-marks">
+        <span>Trip.com<b>9.9</b><small>(613)</small></span>
         <span>Agoda<b>9.2</b><small>(85)</small></span>
         <span>HotelsCombined<b>8.7</b><small>(12)</small></span>
       </div>
@@ -1035,8 +1047,9 @@ main img:not(.no-zoom){cursor:zoom-in}
       </div>
 
       <div class="score-row reveal">
-        <div class="score"><p class="src">Agoda · 85 reviews</p><p class="val">9.2<em>/10</em></p></div>
-        <div class="score"><p class="src">HotelsCombined · 12 reviews</p><p class="val">8.7<em>/10</em></p></div>
+        <div class="score"><p class="src">Trip.com</p><p class="val">9.9<em>/10</em></p><p class="cnt">613 reviews</p></div>
+        <div class="score"><p class="src">Agoda</p><p class="val">9.2<em>/10</em></p><p class="cnt">85 reviews</p></div>
+        <div class="score"><p class="src">HotelsCombined</p><p class="val">8.7<em>/10</em></p><p class="cnt">12 reviews</p></div>
       </div>
 
       <div class="review-body">
