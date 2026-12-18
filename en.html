@@ -679,6 +679,8 @@ main .gal figure:nth-child(3n+1) img{animation-delay:-9s}
 .map-link::after{content:"↗";color:var(--gold);font-size:11px}
 .map-links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:24px}
 .map-links .map-link{margin-top:0}
+.map-ico{display:inline-flex;align-items:center;justify-content:center;width:15px;height:17px;flex:none;line-height:0}
+.map-ico svg{display:block;height:17px;width:auto}
 .loc-photo .aspect{container-type:inline-size}
 .map-cap{
   position:absolute;left:clamp(8px,2.6cqw,20px);bottom:clamp(8px,2.6cqw,20px);
@@ -1123,8 +1125,9 @@ main img:not(.no-zoom){cursor:zoom-in}
             <li><b>Check-in</b><em>From 3:00 PM</em></li>
           </ul>
           <div class="map-links">
-            <a class="map-link" href="https://www.google.com/maps?hl=en&amp;cid=5059601528472429501" target="_blank" rel="noopener">Open in Google Maps</a>
-            <a class="map-link" href="https://app.foursquare.com/v/%ED%86%B5%EC%98%81-%EB%93%9C%EB%A6%BC%ED%8E%9C%EC%85%98/6b24b8bc0ba92655a0eec9b3" target="_blank" rel="noopener">View on Foursquare</a>
+            <a class="map-link" href="https://www.google.com/maps?hl=en&amp;cid=5059601528472429501" target="_blank" rel="noopener"><span class="map-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92.3 132.3" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg></span>Open in Google Maps</a>
+            <!-- Foursquare mark: Font Awesome Brands, CC BY 4.0 -->
+            <a class="map-link" href="https://app.foursquare.com/v/%ED%86%B5%EC%98%81-%EB%93%9C%EB%A6%BC%ED%8E%9C%EC%85%98/6b24b8bc0ba92655a0eec9b3" target="_blank" rel="noopener"><span class="map-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 512" focusable="false"><path fill="#F94877" d="M323.1 3H49.9C12.4 3 0 31.3 0 49.1v433.8c0 20.3 12.1 27.7 18.2 30.1 6.2 2.5 22.8 4.6 32.9-7.1C180 356.5 182.2 354 182.2 354c3.1-3.4 3.4-3.1 6.8-3.1h83.4c35.1 0 40.6-25.2 44.3-39.7l48.6-243C373.8 25.8 363.1 3 323.1 3zm-16.3 73.8l-11.4 59.7c-1.2 6.5-9.5 13.2-16.9 13.2H172.1c-12 0-20.6 8.3-20.6 20.3v13c0 12 8.6 20.6 20.6 20.6h90.4c8.3 0 16.6 9.2 14.8 18.2-1.8 8.9-10.5 53.8-11.4 58.8-.9 4.9-6.8 13.5-16.9 13.5h-73.5c-13.5 0-17.2 1.8-26.5 12.6 0 0-8.9 11.4-89.5 108.3-.9.9-1.8.6-1.8-.3V75.9c0-7.7 6.8-16.6 16.6-16.6h219c8.2 0 15.6 7.7 13.5 17.5z"/></svg></span>View on Foursquare</a>
           </div>
 
           <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--hair-soft)">
