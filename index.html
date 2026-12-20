@@ -1098,7 +1098,43 @@ main img:not(.no-zoom){cursor:zoom-in}
   .g-pick{flex-direction:column;align-items:stretch;gap:14px}
   .g-pick-tel{width:100%;padding:13px 16px}
 }
-.g-note{margin-top:16px;font-size:12px;line-height:1.65;color:var(--muted);opacity:.66;letter-spacing:-.01em}
+/* 길찾기 앱 선택 · 지도 안내 크게 (2026-12-20) */
+.g-nav{margin-top:clamp(14px,3vw,20px);padding:14px 11px 11px;border-radius:18px;background:#FFFFFF;border:1px solid #DDE3EC;box-shadow:0 10px 26px rgba(8,12,22,.08)}
+.g-nav-lead{margin-bottom:11px;text-align:center;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#162235}
+.g-nav-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g-nav-btn{position:relative;appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:0 4px;border-radius:12px;border:2px solid #D5DCE6;background:#F7F9FC;color:#162235;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:clamp(13.5px,3.85vw,15px);font-weight:700;letter-spacing:-.04em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.g-nav-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.g-nav-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:12px;font-weight:800;letter-spacing:0;line-height:1}
+.g-nav-chk{position:absolute;top:3px;right:4px;width:14px;height:14px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:9px;font-weight:800;line-height:1;letter-spacing:0}
+.g-nav-btn[data-nav="naver"] .g-nav-ic{background:#03C75A;color:#FFFFFF}
+.g-nav-btn[data-nav="kakao"] .g-nav-ic{background:#FEE500;color:#191600}
+.g-nav-btn[data-nav="tmap"] .g-nav-ic{background:#0B57D0;color:#FFFFFF}
+.g-nav-btn.is-active .g-nav-chk{display:inline-flex}
+.g-nav-btn[data-nav="naver"].is-active{background:#03C75A;border-color:#03A94D;color:#FFFFFF;box-shadow:0 6px 16px rgba(3,199,90,.30)}
+.g-nav-btn[data-nav="naver"].is-active .g-nav-ic{background:#FFFFFF;color:#03A94D}
+.g-nav-btn[data-nav="naver"] .g-nav-chk{background:#FFFFFF;color:#03A94D}
+.g-nav-btn[data-nav="kakao"].is-active{background:#FEE500;border-color:#E5CE00;color:#191600;box-shadow:0 6px 16px rgba(229,206,0,.30)}
+.g-nav-btn[data-nav="kakao"].is-active .g-nav-ic{background:#191600;color:#FEE500}
+.g-nav-btn[data-nav="kakao"] .g-nav-chk{background:#191600;color:#FEE500}
+.g-nav-btn[data-nav="tmap"].is-active{background:#0B57D0;border-color:#0846A8;color:#FFFFFF;box-shadow:0 6px 16px rgba(11,87,208,.30)}
+.g-nav-btn[data-nav="tmap"].is-active .g-nav-ic{background:#FFFFFF;color:#0B57D0}
+.g-nav-btn[data-nav="tmap"] .g-nav-chk{background:#FFFFFF;color:#0B57D0}
+.g-note{margin-top:16px;display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border-radius:14px;background:#FFFFFF;border:1px solid #DDE3EC;box-shadow:0 8px 20px rgba(8,12,22,.06)}
+.g-note-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:2px;border-radius:7px;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:13.5px;font-weight:800;line-height:1;letter-spacing:0}
+.g-note-ic[data-nav="naver"]{background:#03C75A;color:#FFFFFF}
+.g-note-ic[data-nav="kakao"]{background:#FEE500;color:#191600}
+.g-note-ic[data-nav="tmap"]{background:#0B57D0;color:#FFFFFF}
+.g-note-txt{min-width:0}
+.g-note-lead{display:block;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#162235}
+.g-note-sub{display:block;margin-top:3px;font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:#475569}
+/* 영문판 Google Maps 안내 카드 (English 토글 때도 같은 모양) */
+.g-gmaps{display:flex;align-items:center;gap:11px;margin-top:clamp(14px,3vw,20px);padding:14px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #DDE3EC;box-shadow:0 10px 26px rgba(8,12,22,.08)}
+.g-gmaps-pin{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#F1F6FE}
+.g-gmaps-pin svg{display:block;width:23px;height:33px}
+.g-gmaps-txt{min-width:0}
+.g-gmaps-lead{display:block;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#162235}
+.g-gmaps-sub{display:block;margin-top:3px;font-size:13.5px;font-weight:600;line-height:1.5;color:#475569}
+.g-gmaps-bottom{margin-top:18px}
 @media (prefers-color-scheme: dark){
   .g-pick-tel{background:var(--gold);color:#14100A}
   .g-pick-tel:hover{background:#d3b078}
@@ -1390,6 +1426,16 @@ main img:not(.no-zoom){cursor:zoom-in}
         </div>
       </div>
 
+      <!-- 길찾기 앱 선택 (2026-12-20) -->
+      <div class="g-nav reveal" role="group" aria-label="길찾기 앱 선택">
+        <p class="g-nav-lead">이름을 누르면 아래 선택한 내비로 바로 열려요</p>
+        <div class="g-nav-btns">
+          <button type="button" class="g-nav-btn is-active" data-nav="naver" aria-pressed="true"><span class="g-nav-ic" aria-hidden="true">N</span>네이버 지도<span class="g-nav-chk" aria-hidden="true">✓</span></button>
+          <button type="button" class="g-nav-btn" data-nav="kakao" aria-pressed="false"><span class="g-nav-ic" aria-hidden="true">K</span>카카오맵<span class="g-nav-chk" aria-hidden="true">✓</span></button>
+          <button type="button" class="g-nav-btn" data-nav="tmap" aria-pressed="false"><span class="g-nav-ic" aria-hidden="true">T</span>티맵<span class="g-nav-chk" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
+
       <div class="guide-panel is-active" id="gp-res" role="tabpanel" aria-labelledby="gt-res">
         <div class="gp-head"><span class="gp-title"><span class="gp-ic" aria-hidden="true">🍽️</span>맛집</span><span class="gp-sub">상호 · 대표메뉴</span></div>
       <div class="g-group">
@@ -1473,7 +1519,10 @@ main img:not(.no-zoom){cursor:zoom-in}
         <a class="g-pick-tel" href="tel:010-3521-5532" aria-label="짱이활어 전화 걸기 010-3521-5532"><span class="g-pick-tel-ic" aria-hidden="true">📞</span>010-3521-5532</a>
       </aside>
 
-      <p class="g-note reveal">이름을 누르면 네이버 지도에서 열립니다 · 차량 소요시간은 교통 상황에 따라 다를 수 있어요</p>
+      <div class="g-note reveal" role="note">
+        <span class="g-note-ic" data-nav="naver" aria-hidden="true">N</span>
+        <span class="g-note-txt"><strong class="g-note-lead">이름을 누르면 네이버 지도로 바로 열려요</strong><span class="g-note-sub">차량 소요시간은 교통 상황에 따라 다를 수 있어요</span></span>
+      </div>
     </div>
   </section>
 
@@ -1682,6 +1731,85 @@ main img:not(.no-zoom){cursor:zoom-in}
     });
   });
   select(0);
+})();
+
+/* 길찾기 앱 선택 — 네이버 지도 · 카카오맵 · 티맵 (2026-12-20)
+   버튼을 누르면 맛집 23 · 관광지 17 모든 행의 링크(href)가 그 앱 내비 주소로 바뀐다. */
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.g-nav-btn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#guide a.g-row'));
+  var noteIc = document.querySelector('.g-note-ic');
+  var noteLead = document.querySelector('.g-note-lead');
+  if (!btns.length || !rows.length) return;
+
+  var KEY = 'dreamGuideNav';
+  var APPS = {
+    naver: { label: '네이버 지도', mark: 'N', lead: '이름을 누르면 네이버 지도로 바로 열려요' },
+    kakao: { label: '카카오맵', mark: 'K', lead: '이름을 누르면 카카오맵으로 바로 열려요' },
+    tmap: { label: '티맵', mark: 'T', lead: '이름을 누르면 티맵으로 바로 열려요' }
+  };
+  /* 티맵은 공개된 웹 검색 주소가 없어, 휴대폰에서는 앱 스킴(tmap://search?name=)을 쓰고
+     PC 처럼 앱이 없는 곳에서는 공식 홈(https://www.tmap.co.kr/)으로 보낸다. */
+  var TMAP_WEB = 'https://www.tmap.co.kr/';
+  var ua = navigator.userAgent || '';
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+
+  rows.forEach(function(a){
+    var nameEl = a.querySelector('.g-name');
+    var place = '통영 ' + (nameEl ? nameEl.textContent.trim() : '');
+    if (!a.getAttribute('data-al')) a.setAttribute('data-al', a.getAttribute('aria-label') || '');
+    a.setAttribute('data-href-naver', a.getAttribute('href'));
+    a.setAttribute('data-href-kakao', 'https://map.kakao.com/link/search/' + encodeURIComponent(place));
+    a.setAttribute('data-href-tmap', mobile ? 'tmap://search?name=' + encodeURIComponent(place) : TMAP_WEB);
+  });
+
+  var current = 'naver';
+  function apply(key){
+    if (!APPS[key]) key = 'naver';
+    current = key;
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-nav') === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    rows.forEach(function(a){
+      var href = a.getAttribute('data-href-' + key);
+      if (href) a.setAttribute('href', href);
+      /* 티맵 앱 스킴은 새 탭 대신 현재 탭에서 연다(빈 탭이 남지 않게) */
+      if (key === 'tmap' && mobile) a.removeAttribute('target');
+      else a.setAttribute('target', '_blank');
+      var al = a.getAttribute('data-al') || '';
+      a.setAttribute('aria-label', al.replace('네이버 지도에서 보기', APPS[key].label + '에서 보기'));
+    });
+    if (noteIc) { noteIc.setAttribute('data-nav', key); noteIc.textContent = APPS[key].mark; }
+    if (noteLead) noteLead.textContent = APPS[key].lead;
+    try { localStorage.setItem(KEY, key); } catch(e){}
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ current = b.getAttribute('data-nav'); apply(current); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  apply(saved && APPS[saved] ? saved : 'naver');
+
+  /* 티맵 앱이 없는 휴대폰에서는 tmap:// 에 아무 반응이 없으므로,
+     잠시 뒤에도 화면이 그대로면 티맵 공식 홈으로 안내한다. */
+  rows.forEach(function(a){
+    a.addEventListener('click', function(){
+      if (current !== 'tmap' || !mobile) return;
+      var left = false;
+      var mark = function(){ left = true; };
+      window.addEventListener('blur', mark, { once: true });
+      document.addEventListener('visibilitychange', mark, { once: true });
+      setTimeout(function(){
+        window.removeEventListener('blur', mark);
+        document.removeEventListener('visibilitychange', mark);
+        if (!left && !document.hidden) window.location.href = TMAP_WEB;
+      }, 1600);
+    });
+  });
 })();
 </script>
 
