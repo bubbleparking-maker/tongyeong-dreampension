@@ -1736,10 +1736,13 @@ main img:not(.no-zoom){cursor:zoom-in}
 /* 길찾기 앱 선택 — 네이버 지도 · 카카오맵 · 티맵 (2026-12-20)
    버튼을 누르면 맛집 23 · 관광지 17 모든 행의 링크(href)가 그 앱 내비 주소로 바뀐다. */
 (function(){
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.g-nav-btn'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#guide a.g-row'));
-  var noteIc = document.querySelector('.g-note-ic');
-  var noteLead = document.querySelector('.g-note-lead');
+  /* 앱용 사본(app.html)에는 숨어 있는 영문 본문(#en-preload)에 #guide · main#top 이 하나 더 있으므로,
+     지금 보이는 한글 본문(body > main#top) 안의 행만 바꾼다. */
+  var root = document.querySelector('body > main#top') || document;
+  var btns = Array.prototype.slice.call(root.querySelectorAll('.g-nav-btn'));
+  var rows = Array.prototype.slice.call(root.querySelectorAll('#guide a.g-row'));
+  var noteIc = root.querySelector('.g-note-ic');
+  var noteLead = root.querySelector('.g-note-lead');
   if (!btns.length || !rows.length) return;
 
   var KEY = 'dreamGuideNav';
