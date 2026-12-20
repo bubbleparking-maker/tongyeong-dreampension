@@ -943,24 +943,29 @@ footer .fline{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .fline span{white-space:nowrap}
 footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em;color:rgba(246,241,232,.38);margin-top:4px}
 
-/* ---------- fixed book bar ---------- */
+/* ---------- fixed book bar (3칸 · 2026-12-20) : 아이콘(흰색) · 맛/멋(네이비) · 실시간 예약(골드) ---------- */
 .bookbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
-  display:grid;grid-template-columns:1fr 1.15fr;gap:1px;
-  background:var(--hair-soft);
+  display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.25fr);gap:1px;
+  background:#FFFFFF;
   padding-bottom:env(safe-area-inset-bottom);
   padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
 }
 .bookbar a{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  height:62px;font-size:16.5px;font-weight:700;letter-spacing:.02em;
-  background:#FFFFFF;color:#05070B;border-top:1px solid rgba(15,23,42,.16);
+  display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;
+  height:62px;font-size:16.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  background:#FFFFFF;color:#162235;border-top:1px solid rgba(15,23,42,.16);
+}
+.bookbar a.bb-guide{
+  background:#162235;color:#FFFFFF;border-top:1px solid #162235;
 }
 .bookbar a.b{
   background:#7A5316;color:#FFFFFF;font-weight:700;border-top:1px solid #7A5316;
 }
 .bookbar svg{width:18px;height:18px;flex:none;stroke-width:2}
 .bookbar .b svg{stroke:#FFFFFF}
+html[lang="en"] .bookbar{grid-template-columns:60px minmax(0,1fr) minmax(0,1.2fr)}
+html[lang="en"] .bookbar a{font-size:15.5px;letter-spacing:.01em}
 
 /* ---------- lightbox ---------- */
 main img:not(.no-zoom){cursor:zoom-in}
@@ -1690,10 +1695,10 @@ main img:not(.no-zoom){cursor:zoom-in}
 </footer>
 
 <nav class="bookbar" aria-label="빠른 예약">
-  <a href="tel:010-7299-1478">
+  <a class="bb-call" href="tel:010-7299-1478" aria-label="전화 문의 010-7299-1478">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5c0-.6.4-1 1-1h2.6c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1L7.6 10a12 12 0 0 0 6.4 6.4l1.2-1.4c.2-.3.6-.4 1-.3l3 .8c.5.1.8.5.8 1V19c0 .6-.4 1-1 1h-1A15 15 0 0 1 4 6V5Z"/></svg>
-    전화 문의
   </a>
+  <a class="bb-guide" href="#guide">맛/멋</a>
   <a class="b" href="#book">실시간 예약</a>
 </nav>
 
