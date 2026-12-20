@@ -803,7 +803,7 @@ footer .fline{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .fline span{white-space:nowrap}
 footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em;color:rgba(246,241,232,.38);margin-top:4px}
 
-/* ---------- fixed book bar (3칸 · 2026-12-20 / 비율 조정 v2) : 아이콘(흰색) · Dine & See(네이비·축소) · Book Now(골드) ---------- */
+/* ---------- fixed book bar (3칸 · 2026-12-20 / 비율 조정 v2) : 아이콘(딥 오션 틸 #1F5B6B·흰색) · Dine & See(네이비·축소) · Book Now(골드) ---------- */
 .bookbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.85fr) minmax(0,1fr);gap:1px;
@@ -815,6 +815,12 @@ footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em
   display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;
   height:62px;font-size:16.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
   background:#FFFFFF;color:#162235;border-top:1px solid rgba(15,23,42,.16);
+}
+.bookbar a.bb-call{
+  background:#1F5B6B;color:#FFFFFF;border-top:1px solid #1F5B6B;
+}
+.bookbar a.bb-call:hover,.bookbar a.bb-call:active{
+  background:#174653;border-top-color:#174653;
 }
 .bookbar a.bb-guide{
   background:#162235;color:#FFFFFF;border-top:1px solid #162235;
