@@ -1603,15 +1603,34 @@ main img:not(.no-zoom){cursor:zoom-in}
     a.addEventListener('click', function(){
       if (typeof window.gtag !== 'function') return;
       var href = a.getAttribute('href') || '';
+      /* Nearby guide (#guide) clicks go to click_guide so they are not counted as click_booking (2026-12-21) */
+      if (a.closest && a.closest('#guide')) {
+        var gname = a.querySelector('.g-name');
+        var gcat = a.closest('.g-pick') ? 'zzangfish' : (a.closest('#gp-att') ? 'attraction' : 'dining');
+        var gnav = 'naver';
+        if (href.indexOf('google.com/maps') !== -1) gnav = 'gmaps';
+        else if (href.indexOf('map.kakao.com') !== -1) gnav = 'kakao';
+        else if (href.indexOf('tmap') !== -1) gnav = 'tmap';
+        else if (href.indexOf('tel:') === 0) gnav = 'tel';
+        window.gtag('event', 'click_guide', {
+          guide_category: gcat,
+          guide_nav: gnav,
+          place_name: gcat === 'zzangfish' ? '짱이활어' : (gname ? gname.textContent.trim() : ''),
+          link_url: href
+        });
+        return;
+      }
       var ch = null;
-      if (href.indexOf('google.com/maps') !== -1) ch = 'google_maps';
-      else if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
-      else if (href.indexOf('foursquare.com') !== -1) ch = 'foursquare';
+      if (href.indexOf('place.naver.com') !== -1) ch = 'naver';
       else if (href.indexOf('yanolja.com') !== -1) ch = 'yanolja';
       else if (href.indexOf('yeogi.com') !== -1) ch = 'yeogi';
       else if (href.indexOf('trip.com') !== -1) ch = 'trip';
-      else if (href.indexOf('tel:') === 0) ch = 'tel';
+      else if (href.indexOf('agoda.com') !== -1) ch = 'agoda';
+      else if (href.indexOf('hotelscombined.com') !== -1) ch = 'hotelscombined';
+      else if (href.indexOf('yapen.co.kr') !== -1) ch = 'realtime';
       else if (href.indexOf('wa.me') !== -1) ch = 'whatsapp';
+      else if (href.indexOf('mailto:') === 0) ch = 'email';
+      else if (href.indexOf('tel:') === 0) ch = 'tel';
       if (ch) {
         window.gtag('event', 'click_booking', { channel: ch, link_url: href });
       }
