@@ -982,6 +982,38 @@ html[lang="en"] .bookbar a{font-size:15.5px;letter-spacing:.01em}
 .to-nav svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.to-nav{transition:none}}
 
+/* ---------- 나가기 버튼 + 안내 토스트 (2026-12-23) : 상단 바 바로 아래 오른쪽, 유리 알약 ---------- */
+.exit-btn{
+  position:fixed;top:calc(72px + env(safe-area-inset-top));right:var(--pad);z-index:46;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:40px;padding:0 14px 0 11px;border-radius:999px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;white-space:nowrap;
+  background:rgba(15,23,42,.66);border:1px solid rgba(230,199,146,.62);color:#F6F1E8;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(8,12,22,.24);
+  transition:background .2s ease,border-color .2s ease,transform .15s ease;
+}
+.exit-btn svg{width:12px;height:12px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.exit-btn:hover,.exit-btn:active{background:rgba(15,23,42,.84);border-color:#E6C792}
+.exit-btn:active{transform:scale(.96)}
+.exit-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.exit-toast{
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));z-index:95;
+  transform:translate(-50%,10px);width:max-content;max-width:min(360px,calc(100vw - 32px));
+  padding:11px 18px;border-radius:14px;
+  background:rgba(15,23,42,.94);border:1px solid rgba(230,199,146,.55);
+  color:#F6F1E8;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  font-size:13.5px;font-weight:600;line-height:1.55;letter-spacing:-.01em;text-align:center;
+  box-shadow:0 12px 30px rgba(8,12,22,.36);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s ease;
+}
+.exit-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.exit-btn,.exit-toast{transition:none}}
+
 /* ---------- lightbox ---------- */
 main img:not(.no-zoom){cursor:zoom-in}
 .hero-media img{cursor:default}
@@ -1177,6 +1209,8 @@ main img:not(.no-zoom){cursor:zoom-in}
 </header>
 <audio id="site-bgm" autoplay loop preload="auto"></audio>
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
+<button type="button" class="exit-btn" id="exit-btn" aria-label="나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>나가기</span></button>
+<div class="exit-toast" id="exit-toast" role="status" aria-live="polite"></div>
 
 <main id="top">
 
@@ -1900,6 +1934,39 @@ main img:not(.no-zoom){cursor:zoom-in}
     });
     if (toBottom) toBottom.addEventListener('click', function(){
       try { window.scrollTo({ top: docEl.scrollHeight, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, docEl.scrollHeight); }
+    });
+  }
+
+  /* 나가기 버튼 (2026-12-23) — ① 창 닫기 시도 → ② 150ms 뒤에도 열려 있으면 이전 페이지로 뒤로가기 → ③ 안 되면 안내 토스트.
+     최신 브라우저는 스크립트로 연 창이 아니면 window.close()를 막으므로 history.back()과 안내 문구를 함께 둔다. */
+  var exitBtn = document.getElementById('exit-btn'), exitToast = document.getElementById('exit-toast');
+  if (exitBtn && exitToast) {
+    var exitToastTimer = 0, exitLeft = false;
+    window.addEventListener('pagehide', function(){ exitLeft = true; });
+    window.addEventListener('pageshow', function(){ exitLeft = false; });
+    var showExitToast = function(){
+      exitToast.textContent = '브라우저 뒤로가기(←)나 탭 닫기(×)로 나가실 수 있어요';
+      exitToast.classList.add('is-on');
+      window.clearTimeout(exitToastTimer);
+      exitToastTimer = window.setTimeout(function(){ exitToast.classList.remove('is-on'); }, 3600);
+    };
+    exitBtn.addEventListener('click', function(){
+      window.clearTimeout(exitToastTimer);
+      exitToast.classList.remove('is-on');
+      if (exitLeft) return;
+      try { window.close(); } catch(e) {}
+      window.setTimeout(function(){
+        if (exitLeft) return;
+        if (window.history.length > 1) {
+          try { window.history.back(); } catch(e) {}
+          window.setTimeout(function(){
+            if (exitLeft) return;
+            showExitToast();
+          }, 450);
+        } else {
+          showExitToast();
+        }
+      }, 150);
     });
   }
 
