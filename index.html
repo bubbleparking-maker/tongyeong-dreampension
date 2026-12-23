@@ -469,39 +469,47 @@ ul{padding:0;list-style:none}
 @media (min-width:760px){ .topbar .nav{gap:20px} }
 .topbar .nav a{opacity:.86}
 .topbar .nav a:hover{opacity:1}
-.topbar .nav .nav-lang{
-  border:1px solid rgba(230,199,146,.55);padding:6px 10px;border-radius:2px;
-  font-size:12px;font-weight:700;letter-spacing:.08em;color:#F3DCAD;opacity:1;white-space:nowrap;
+/* 상단 바 버튼 4개(♫·언어·예약·나가기) 한 줄 통일 (2026-12-23)
+   — 같은 높이(36px)·알약(999px)·유리 바탕·금색 헤어라인 1px·같은 글자 크기·가운데 정렬 */
+.topbar .tb-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:36px;padding:0 13px;margin:0;box-sizing:border-box;
+  border:1px solid rgba(230,199,146,.62);border-radius:999px;
+  background:rgba(15,23,42,.58);color:#F6F1E8;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1;
+  white-space:nowrap;text-decoration:none;opacity:1;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;
 }
-.topbar .nav .nav-book{
-  border:1.5px solid rgba(246,241,232,.85);padding:6px 13px;border-radius:2px;
-  font-size:14px;font-weight:700;letter-spacing:.1em;opacity:1;color:#FFFFFF;white-space:nowrap;
-}
-/* 영문 전환 때 좁은 화면에서 Book 버튼이 잘리지 않게 — en.html 의 모바일 규칙과 같게 */
-@media (max-width:520px){
-  html[lang="en"],html[lang="en"] body{overflow-x:clip;max-width:100%}
-  html[lang="en"] .topbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
-  html[lang="en"] .topbar .brand{font-size:14px;letter-spacing:.01em;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  html[lang="en"] .bgm-btn{width:34px;height:34px;flex-shrink:0}
-  html[lang="en"] .topbar .nav{gap:5px;flex-shrink:0}
-  html[lang="en"] .topbar .nav .nav-lang{padding:5px 8px;font-size:11.5px;letter-spacing:.04em}
-  html[lang="en"] .topbar .nav .nav-book{padding:5px 9px;font-size:12px;letter-spacing:.05em}
-}
-html[lang="en"] .book-label{font-size:clamp(9.5px,2.55vw,13px);letter-spacing:-.02em}
-.bgm-btn{
-  appearance:none;background:rgba(15,23,42,.58);color:#F3DCAD;
-  border:1px solid rgba(230,199,146,.78);border-radius:999px;
-  width:38px;height:38px;padding:0;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
-  justify-self:center;position:relative;
-  transition:border-color .25s ease, background .25s ease, color .25s ease, transform .2s ease;
-}
-.bgm-btn svg{width:17px;height:17px;display:block}
-.bgm-btn:hover{border-color:#E6C792;color:#E6C792}
-.bgm-btn.playing{
-  border-color:#E6C792;background:rgba(230,199,146,.22);color:#FFE2A8;
+.topbar .nav a.tb-btn{opacity:1}
+.topbar .nav .nav-lang{color:#F3DCAD}
+.topbar .nav .nav-book{padding:0 16px;background:rgba(230,199,146,.20);border-color:rgba(230,199,146,.92);color:#FFE2A8}
+.topbar .nav .nav-exit{color:#F6F1E8}
+.topbar .tb-btn:hover,.topbar .tb-btn:active{background:rgba(15,23,42,.84);border-color:#E6C792;color:#FFE2A8}
+.topbar .nav .nav-book:hover,.topbar .nav .nav-book:active{background:rgba(230,199,146,.34);border-color:#E6C792;color:#FFFFFF}
+.topbar .tb-btn:active{transform:scale(.96)}
+.topbar .tb-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.topbar .bgm-btn{width:36px;padding:0;justify-self:center;position:relative}
+.topbar .bgm-btn svg{width:17px;height:17px;display:block;fill:none}
+.topbar .bgm-btn.playing{
+  border-color:#E6C792;background:rgba(230,199,146,.24);color:#FFE2A8;
   box-shadow:0 0 14px rgba(230,199,146,.28);
 }
+/* 좁은 화면(≤520px) : 양 언어 모두 한 줄 유지 — 브랜드 왼쪽, 버튼 4개 오른쪽, 모두 같은 34px 높이 */
+@media (max-width:520px){
+  html,body{overflow-x:clip;max-width:100%}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+  .topbar .brand{font-size:14px;letter-spacing:.01em;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tb-btn{height:34px;font-size:12px}
+  .topbar .bgm-btn{width:34px;flex-shrink:0}
+  .topbar .nav{gap:4px;flex-shrink:0}
+  .topbar .nav .nav-lang{padding:0 8px;letter-spacing:.03em}
+  .topbar .nav .nav-book{padding:0 10px}
+  .topbar .nav .nav-exit{padding:0 8px}
+}
+html[lang="en"] .book-label{font-size:clamp(9.5px,2.55vw,13px);letter-spacing:-.02em}
 .bgm-dot{
   position:absolute;top:5px;right:5px;
   width:5px;height:5px;border-radius:50%;background:#E6C792;opacity:0;
@@ -526,8 +534,7 @@ html[lang="en"] .book-label{font-size:clamp(9.5px,2.55vw,13px);letter-spacing:-.
   backdrop-filter:saturate(1.2) blur(10px);
   -webkit-backdrop-filter:saturate(1.2) blur(10px);
 }
-.topbar.solid .nav .nav-book{border-color:rgba(246,241,232,.85)}
-.topbar .nav .hide-sm{display:none}
+.topbar .nav .hide-sm{display:none;white-space:nowrap}
 @media (min-width:760px){ .topbar .nav .hide-sm{display:inline} }
 
 /* ---------- hero ---------- */
@@ -982,23 +989,8 @@ html[lang="en"] .bookbar a{font-size:15.5px;letter-spacing:.01em}
 .to-nav svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.to-nav{transition:none}}
 
-/* ---------- 나가기 버튼 + 안내 토스트 (2026-12-23) : 상단 바 바로 아래 오른쪽, 유리 알약 ---------- */
-.exit-btn{
-  position:fixed;top:calc(72px + env(safe-area-inset-top));right:var(--pad);z-index:46;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  height:40px;padding:0 14px 0 11px;border-radius:999px;
-  appearance:none;-webkit-appearance:none;cursor:pointer;white-space:nowrap;
-  background:rgba(15,23,42,.66);border:1px solid rgba(230,199,146,.62);color:#F6F1E8;
-  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
-  font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  box-shadow:0 6px 18px rgba(8,12,22,.24);
-  transition:background .2s ease,border-color .2s ease,transform .15s ease;
-}
-.exit-btn svg{width:12px;height:12px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.exit-btn:hover,.exit-btn:active{background:rgba(15,23,42,.84);border-color:#E6C792}
-.exit-btn:active{transform:scale(.96)}
-.exit-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+/* ---------- 나가기 안내 토스트 (2026-12-23) : 나가기 버튼은 상단 바 안(.nav-exit),
+   창 닫기·뒤로가기가 모두 막히면 이 토스트로 안내한다 ---------- */
 .exit-toast{
   position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));z-index:95;
   transform:translate(-50%,10px);width:max-content;max-width:min(360px,calc(100vw - 32px));
@@ -1012,7 +1004,7 @@ html[lang="en"] .bookbar a{font-size:15.5px;letter-spacing:.01em}
   transition:opacity .25s ease,transform .25s ease,visibility .25s ease;
 }
 .exit-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.exit-btn,.exit-toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.exit-toast{transition:none}}
 
 /* ---------- lightbox ---------- */
 main img:not(.no-zoom){cursor:zoom-in}
@@ -1191,7 +1183,7 @@ main img:not(.no-zoom){cursor:zoom-in}
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top">통영 드림펜션</a>
-  <button type="button" class="bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
+  <button type="button" class="tb-btn bgm-btn" id="bgm-toggle" aria-pressed="false" aria-label="배경 음악 켜기 또는 끄기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M9 18V5l12-2v13"/>
       <circle cx="6" cy="18" r="3"/>
@@ -1203,13 +1195,13 @@ main img:not(.no-zoom){cursor:zoom-in}
     <a class="hide-sm" href="#rooms">객실</a>
     <a class="hide-sm" href="#reviews">후기</a>
     <a class="hide-sm" href="#location">오시는 길</a>
-    <button type="button" class="nav-lang" id="lang-toggle" aria-label="English version" style="background:transparent;cursor:pointer;font-family:inherit">English</button>
-    <a class="nav-book" href="#book">예약</a>
+    <button type="button" class="tb-btn nav-lang" id="lang-toggle" aria-label="English version">English</button>
+    <a class="tb-btn nav-book" href="#book">예약</a>
+    <button type="button" class="tb-btn nav-exit" id="exit-btn" aria-label="나가기">나가기</button>
   </nav>
 </header>
 <audio id="site-bgm" autoplay loop preload="auto"></audio>
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
-<button type="button" class="exit-btn" id="exit-btn" aria-label="나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>나가기</span></button>
 <div class="exit-toast" id="exit-toast" role="status" aria-live="polite"></div>
 
 <main id="top">
@@ -2268,6 +2260,7 @@ main img:not(.no-zoom){cursor:zoom-in}
   if (!btn) return;
   var brandEl = document.querySelector('.topbar .brand');
   var bookEl = document.querySelector('.topbar .nav-book');
+  var exitEl = document.getElementById('exit-btn');
   var navLinks = document.querySelectorAll('.topbar .nav .hide-sm');
   var koSnap = null;
   var isEn = false;
@@ -2327,18 +2320,21 @@ main img:not(.no-zoom){cursor:zoom-in}
   var KO_TEXTS = {
     brand: brandEl ? brandEl.textContent : '통영 드림펜션',
     book: bookEl ? bookEl.textContent : '예약',
+    exit: exitEl ? exitEl.textContent : '나가기',
     lang: 'English',
     nav: koNav
   };
   var EN_TEXTS = {
     brand: (window.__EN_PAGE__ && window.__EN_PAGE__.brand) || 'Tongyeong Dream',
     book: (window.__EN_PAGE__ && window.__EN_PAGE__.bookLabel) || 'Book',
+    exit: 'Exit',
     lang: (window.__EN_PAGE__ && window.__EN_PAGE__.langLabel) || '한글',
     nav: ['Rooms', 'Reviews', 'Location']
   };
   var applyTexts = function(t, lang){
     if (brandEl) brandEl.textContent = t.brand;
     if (bookEl) bookEl.textContent = t.book;
+    if (exitEl) exitEl.textContent = t.exit;
     t.nav.forEach(function(x, i){ if (navLinks[i]) navLinks[i].textContent = x; });
     btn.textContent = t.lang;
     document.documentElement.lang = lang;
@@ -2368,6 +2364,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       koSnap = {
         brand: brandEl ? brandEl.textContent : '',
         book: bookEl ? bookEl.textContent : '',
+        exit: exitEl ? exitEl.textContent : '나가기',
         nav: Array.from(navLinks).map(function(a){ return a.textContent; }),
         main: mainEl.outerHTML,
         footer: footEl.outerHTML,
@@ -2380,6 +2377,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       barEl.outerHTML = window.__EN_PAGE__.bookbar;
       if (brandEl) brandEl.textContent = window.__EN_PAGE__.brand;
       if (bookEl) bookEl.textContent = window.__EN_PAGE__.bookLabel;
+      if (exitEl) exitEl.textContent = 'Exit';
       ['Rooms','Reviews','Location'].forEach(function(t, i){ if (navLinks[i]) navLinks[i].textContent = t; });
       btn.textContent = window.__EN_PAGE__.langLabel;
       document.documentElement.lang = 'en';
@@ -2390,6 +2388,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       barEl.outerHTML = koSnap.bookbar;
       if (brandEl) brandEl.textContent = koSnap.brand;
       if (bookEl) bookEl.textContent = koSnap.book;
+      if (exitEl) exitEl.textContent = koSnap.exit || '나가기';
       koSnap.nav.forEach(function(t, i){ if (navLinks[i]) navLinks[i].textContent = t; });
       btn.textContent = 'English';
       document.documentElement.lang = 'ko';
