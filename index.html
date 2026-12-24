@@ -869,6 +869,8 @@ html[lang="en"] .score .src{letter-spacing:.02em}
 .sat-route-frame{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#050a13;border:1px solid rgba(230,199,146,.42);box-shadow:0 16px 36px rgba(8,12,22,.28)}
 .sat-route-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#050a13}
 .sat-route-note{margin:10px auto 0;text-align:center;font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:.01em;opacity:.9}
+/* 위성 지도를 펼친 동안에는 우하단 ↑↓ 버튼을 슬어 둔다 — 지도 하단 독(속도·크기)을 가리지 않게 */
+body.sat-map-open .to-nav{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:440px){
   .sat-route-head{gap:11px;padding:14px 15px}
   .sat-route-ic{width:42px;height:42px}
@@ -2616,6 +2618,22 @@ main img:not(.no-zoom){cursor:zoom-in}
   if (!btn || !panel || !frame) return;
   var src = frame.getAttribute('data-src') || 'assets/satellite-route-v3/index.html';
   var stateTxt = document.getElementById('satRouteState');
+  function mapState(){
+    try {
+      var d = frame.contentWindow && frame.contentWindow.demo;
+      return (d && d.state) ? d.state() : null;
+    } catch(e){ return null; }
+  }
+  function syncNav(){
+    var on = btn.getAttribute('aria-expanded') === 'true';
+    var st = mapState();
+    var closed = !st || !!st.closed;
+    document.body.classList.toggle('sat-map-open', on && !closed);
+  }
+  frame.addEventListener('load', function(){
+    try { frame.contentDocument.addEventListener('click', function(){ window.setTimeout(syncNav, 0); }); } catch(e){}
+    syncNav();
+  });
   function setOpen(on){
     btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? '위성 드라이브 지도 접기' : '위성 드라이브 지도 열기');
@@ -2623,10 +2641,8 @@ main img:not(.no-zoom){cursor:zoom-in}
     if (on){
       if (!frame.getAttribute('src')) frame.setAttribute('src', src);
       panel.hidden = false;
-      try {
-        var d = frame.contentWindow && frame.contentWindow.demo;
-        if (d && d.state && d.state().closed) d.open();
-      } catch(e){}
+      var st = mapState();
+      if (st && st.closed) { try { frame.contentWindow.demo.open(); } catch(e){} }
       var bar = document.getElementById('topbar');
       var off = (bar ? bar.getBoundingClientRect().height : 60) + 10;
       window.requestAnimationFrame(function(){
@@ -2640,8 +2656,11 @@ main img:not(.no-zoom){cursor:zoom-in}
       } catch(e){}
       panel.hidden = true;
     }
+    window.setTimeout(syncNav, 0);
   }
   btn.addEventListener('click', function(){ setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  var langBtn = document.getElementById('lang-toggle');
+  if (langBtn) langBtn.addEventListener('click', function(){ if (btn.getAttribute('aria-expanded') === 'true') setOpen(false); });
 })();
 </script>
 <script>
