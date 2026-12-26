@@ -818,6 +818,7 @@ footer .fbrand{font-family:Hahmlet,serif;font-size:15px;color:#F6F1E8;letter-spa
 footer .fline{display:flex;flex-wrap:wrap;gap:6px 16px}
 footer .fline span{white-space:nowrap}
 footer .copy{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.22em;color:rgba(246,241,232,.38);margin-top:4px}
+footer .credit{font-size:10px;letter-spacing:.03em;color:rgba(246,241,232,.38)}
 
 /* ---------- fixed book bar (3칸 · 2026-12-20 / 비율 조정 v2) : 아이콘(딥 오션 틸 #1F5B6B·흰색) · Dine & See(네이비·축소) · Book Now(골드) ---------- */
 .bookbar{
@@ -1559,6 +1560,7 @@ main img:not(.no-zoom){cursor:zoom-in}
       <span>Free Parking</span>
     </div>
     <p class="copy">© 2026 TONGYEONG DREAM STAY</p>
+    <p class="credit">Music: "Oh Danny Boy" by Trio Canig (CC BY 3.0)</p>
   </div>
 </footer>
 
@@ -1709,8 +1711,10 @@ main img:not(.no-zoom){cursor:zoom-in}
   var xmasBadge = document.getElementById('xmas-badge');
   if (xmasBadge && !isYearEnd) xmasBadge.style.display = 'none';
 
+  /* 눈 효과는 연말 배지(isYearEnd, 12/31)와 분리해 2027-01-31 23:59:59(KST)까지 유지한다 */
+  var snowUntil = new Date('2027-01-31T23:59:59+09:00').getTime();
   var snowCanvas = document.getElementById('snow-canvas');
-  if (snowCanvas && isYearEnd) {
+  if (snowCanvas && Date.now() <= snowUntil) {
     var ctx = snowCanvas.getContext('2d');
     var flakes = [];
     var resizeSnow = function(){
@@ -1752,7 +1756,7 @@ main img:not(.no-zoom){cursor:zoom-in}
   var bgmBtn = document.getElementById('bgm-toggle');
   if (bgmAudio && bgmBtn) {
     bgmAudio.preload = 'auto';
-    bgmAudio.src = isYearEnd ? 'audio/carol-noel-vocal.mp3' : 'audio/andante-choir.mp3';
+    bgmAudio.src = 'audio/danny-boy-trio.mp3';
     bgmAudio.volume = 0.85;
     var userPaused = false;
     var gestureEvents = ['pointerdown','touchstart','touchend','click','keydown','scroll','wheel'];
